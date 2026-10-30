@@ -1,9 +1,11 @@
 ---
 title: Metrics API
 description: Send customer metrics to CustomerCatalyst for product usage scoring.
+sidebar:
+  order: 4
 ---
 
-Send customer metrics to CustomerCatalyst for product usage scoring. Version 2.0.0.
+Send customer metrics to CustomerCatalyst for product usage scoring from your server. Version 2.0.0. To send events from your product's pages instead, use the [tracking SDK](/developers/tracking-sdk/).
 
 **Base URL:** `https://app.customercatalyst.io/api/1.1/wf`
 

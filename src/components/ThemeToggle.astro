@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+---
+
+<cc-theme-toggle>
+	<button type="button" class="cc-theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+		<Icon name="moon" class="cc-theme-moon" />
+		<Icon name="sun" class="cc-theme-sun" />
+	</button>
+</cc-theme-toggle>
+
+<script>
+	/* Starlight's ThemeProvider already applies the stored choice (or the system preference) before
+	   first paint; this only flips it and remembers the choice under Starlight's own key. */
+	const KEY = 'starlight-theme';
+	const current = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
+	function label() {
+		const next = current() === 'dark' ? 'light' : 'dark';
+		document.querySelectorAll('.cc-theme-toggle').forEach((b) => b.setAttribute('aria-label', `Switch to ${next} theme`));
+	}
+
+	function apply(theme: 'light' | 'dark', remember: boolean) {
+		document.documentElement.dataset.theme = theme;
+		if (remember) {
+			try {
+				localStorage.setItem(KEY, theme);
+			} catch {}
+		}
+		label();
+	}
+
+	// Follow the system while the visitor hasn't chosen.
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+		let stored = '';
+		try {
+			stored = localStorage.getItem(KEY) ?? '';
+		} catch {}
+		if (stored !== 'light' && stored !== 'dark') apply(e.matches ? 'light' : 'dark', false);
+	});
+
+	class ThemeToggle extends HTMLElement {
+		connectedCallback() {
+			label();
+			this.querySelector('button')?.addEventListener('click', () => apply(current() === 'dark' ? 'light' : 'dark', true));
+		}
+	}
+	customElements.define('cc-theme-toggle', ThemeToggle);
+</script>
+
+<style>
+	cc-theme-toggle {
+		display: contents;
+	}
+	.cc-theme-toggle {
+		display: inline-grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 1px solid transparent;
+		border-radius: 0.5rem;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		cursor: pointer;
+		transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+	}
+	.cc-theme-toggle:hover {
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+		border-color: var(--sl-color-hairline);
+	}
+	.cc-theme-toggle :global(svg) {
+		grid-area: 1 / 1;
+		width: 1.125rem;
+		height: 1.125rem;
+		transition: opacity 200ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	/* Show the icon of the theme you'd switch to. */
+	:global([data-theme='light']) .cc-theme-toggle :global(.cc-theme-sun),
+	:global([data-theme='dark']) .cc-theme-toggle :global(.cc-theme-moon) {
+		opacity: 0;
+		transform: rotate(-60deg) scale(0.6);
+	}
+	@media (max-width: 50rem) {
+		.cc-theme-toggle {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+	}
+</style>

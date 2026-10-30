@@ -1,3 +1,10 @@
 {
-	"404.text": "This page doesn't exist or has moved. Try the search, or go back to the start."
+	"404.text": "This page doesn't exist or has moved. Try searching, or start from the help centre home.",
+	"search.label": "Search",
+	"pagefind.placeholder": "Search the help centre",
+	"pagefind.zero_results": "No results for “[SEARCH_TERM]”",
+	"pagefind.one_result": "1 result",
+	"pagefind.many_results": "[COUNT] results",
+	"pagefind.searching": "Searching…",
+	"tableOfContents.onThisPage": "On this page"
 }

@@ -1,9 +1,15 @@
 ---
 title: Content Security Policy
 description: What to allow if your site sends a Content-Security-Policy header.
+sidebar:
+  order: 7
 ---
 
-If your site sends a `Content-Security-Policy`, add the widget host to these directives. Without them the browser blocks the widget and nothing shows.
+If your site sends a `Content-Security-Policy`, add the hosts below. The [tracking SDK](#tracking-sdk) needs its own two entries.
+
+## Messenger and support form
+
+Add the widget host to these directives. Without them the browser blocks the widget and nothing shows.
 
 | Directive | Add | Why |
 |---|---|---|
@@ -26,10 +32,21 @@ Content-Security-Policy:
 
 Merge these into your existing policy rather than replacing it.
 
-## Cloudflare Turnstile
+### Cloudflare Turnstile
 
 The Turnstile security check loads from `https://challenges.cloudflare.com`, but inside our own frame on `widget.customercatalyst.io`, which has its own policy. Your page doesn't load anything from `challenges.cloudflare.com`, so your policy doesn't need it.
 
-## Fonts
+### Fonts
 
 The widgets load no web fonts. With **Inter** chosen, they use Inter when the visitor's device has it.
+
+## Tracking SDK
+
+`customercatalyst.js` loads from our CDN and sends events to the CustomerCatalyst API host, with `fetch` and, when the page is hidden or closed, `navigator.sendBeacon`. Both are covered by `connect-src`.
+
+| Directive | Add | Why |
+|---|---|---|
+| `script-src` | `https://cdn.customercatalyst.io` | Loads `customercatalyst.js`. |
+| `connect-src` | `https://xfjgmzwigomtfmaloeun.supabase.co` | Sends events. |
+
+The tracking script loads no styles, fonts or frames.

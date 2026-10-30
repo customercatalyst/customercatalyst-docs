@@ -1,0 +1,156 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import Icon from './Icon.astro';
+
+const { id, entry } = Astro.locals.starlightRoute;
+// Same rule as src/pages/[...slug].md.ts: every content page except the home and 404 pages.
+const hasMarkdown = id !== '' && id !== 'index' && id !== '404' && entry.data.template !== 'splash';
+const mdHref = `/${id}.md`;
+---
+
+<div class="cc-title-row">
+	<Default />
+	{
+		hasMarkdown && (
+			<cc-page-actions class="cc-page-actions print:hidden" data-md={mdHref}>
+				<button type="button" class="cc-action" data-copy-page>
+					<span class="cc-action-icon">
+						<Icon name="copy" class="cc-copy-idle" />
+						<Icon name="check" class="cc-copy-done" />
+					</span>
+					<span data-copy-label>Copy page</span>
+				</button>
+				<a class="cc-action" href={mdHref} rel="alternate" type="text/markdown">
+					<Icon name="file-text" />
+					View as Markdown
+				</a>
+				<span class="sr-only" role="status" aria-live="polite" data-copy-status />
+			</cc-page-actions>
+		)
+	}
+</div>
+
+<script>
+	class PageActions extends HTMLElement {
+		connectedCallback() {
+			const btn = this.querySelector<HTMLButtonElement>('[data-copy-page]')!;
+			const label = this.querySelector('[data-copy-label]')!;
+			const status = this.querySelector('[data-copy-status]')!;
+			const url = this.dataset.md!;
+			let timer: number | undefined;
+
+			const show = (text: string, state: 'done' | 'error') => {
+				label.textContent = text;
+				status.textContent = text;
+				btn.dataset.state = state;
+				clearTimeout(timer);
+				timer = window.setTimeout(() => {
+					label.textContent = 'Copy page';
+					delete btn.dataset.state;
+				}, 2000);
+			};
+
+			const markdown = () =>
+				fetch(url).then((r) => {
+					if (!r.ok) throw new Error(String(r.status));
+					return r.text();
+				});
+
+			btn.addEventListener('click', async () => {
+				try {
+					// ClipboardItem with a promise keeps Safari's user-gesture requirement satisfied.
+					if ('ClipboardItem' in window && navigator.clipboard?.write) {
+						const blob = markdown().then((t) => new Blob([t], { type: 'text/plain' }));
+						await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+					} else {
+						await navigator.clipboard.writeText(await markdown());
+					}
+					show('Copied', 'done');
+				} catch {
+					show("Couldn't copy", 'error');
+				}
+			});
+		}
+	}
+	customElements.define('cc-page-actions', PageActions);
+</script>
+
+<style>
+	.cc-title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+	}
+	.cc-title-row > :global(h1) {
+		flex: 1 1 22rem;
+		min-width: 0;
+	}
+	.cc-page-actions {
+		display: flex;
+		gap: 0.5rem;
+		margin-top: 1.375rem;
+		flex-shrink: 0;
+	}
+	.cc-action {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		height: 2rem;
+		padding: 0 0.625rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.5rem;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+	}
+	.cc-action:hover {
+		color: var(--sl-color-white);
+		border-color: var(--cc-border-strong);
+		background: var(--cc-surface-hover);
+	}
+	.cc-action :global(svg) {
+		width: 0.875rem;
+		height: 0.875rem;
+		flex-shrink: 0;
+	}
+	.cc-action-icon {
+		display: inline-grid;
+	}
+	.cc-action-icon :global(svg) {
+		grid-area: 1 / 1;
+		transition: opacity 150ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.cc-copy-done,
+	[data-state='done'] .cc-copy-idle {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	[data-state='done'] .cc-copy-done {
+		opacity: 1;
+		transform: none;
+	}
+	[data-state='done'] {
+		color: var(--cc-success);
+	}
+	[data-state='error'] {
+		color: var(--cc-danger);
+	}
+	@media (max-width: 50rem) {
+		.cc-page-actions {
+			margin-top: 0;
+		}
+		.cc-action {
+			height: 2.75rem;
+			padding: 0 0.875rem;
+		}
+	}
+</style>

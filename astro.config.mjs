@@ -2,49 +2,70 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+/** One sidebar group per section folder; page order comes from each page's `sidebar.order`. */
+const section = (label, directory, collapsed = false) => ({
+	label,
+	collapsed,
+	items: [{ autogenerate: { directory } }],
+});
+
 export default defineConfig({
 	site: 'https://help.customercatalyst.io',
 	integrations: [
 		starlight({
 			title: 'CustomerCatalyst Help',
-			logo: { src: './src/assets/logo.svg', alt: 'CustomerCatalyst' },
-			favicon: '/favicon.svg',
-			customCss: ['@fontsource/inter/400.css', '@fontsource/inter/500.css', '@fontsource/inter/600.css', './src/styles/custom.css'],
+			logo: {
+				light: './src/assets/brand/logo-on-light.png',
+				dark: './src/assets/brand/logo-on-dark.png',
+				alt: 'CustomerCatalyst',
+				replacesTitle: true,
+			},
+			favicon: '/favicon.png',
+			head: [
+				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+			],
+			lastUpdated: true,
+			customCss: [
+				'@fontsource/inter/400.css',
+				'@fontsource/inter/500.css',
+				'@fontsource/inter/600.css',
+				'./src/styles/custom.css',
+			],
+			expressiveCode: {
+				themes: ['github-dark-default', 'github-light'],
+				styleOverrides: {
+					borderRadius: '10px',
+					borderColor: 'var(--sl-color-hairline)',
+					codeFontSize: '0.8125rem',
+					codeLineHeight: '1.7',
+					uiFontSize: '0.75rem',
+					frames: {
+						shadowColor: 'transparent',
+						frameBoxShadowCssValue: 'none',
+					},
+				},
+			},
+			components: {
+				SiteTitle: './src/components/SiteTitle.astro',
+				ThemeSelect: './src/components/ThemeToggle.astro',
+				Search: './src/components/Search.astro',
+				PageTitle: './src/components/PageTitle.astro',
+				Hero: './src/components/Hero.astro',
+				Pagination: './src/components/Pagination.astro',
+			},
+			routeMiddleware: './src/routeData.ts',
 			sidebar: [
-				{ label: 'Home', link: '/' },
-				{ label: 'Getting started', link: '/getting-started/' },
-				{
-					label: 'Messenger',
-					items: [
-						{ label: 'Set up Messenger', link: '/messenger/set-up/' },
-						{ label: 'Appearance', link: '/messenger/appearance/' },
-						{ label: 'Texts', link: '/messenger/texts/' },
-						{ label: 'Add it to your site', link: '/messenger/add-to-your-site/' },
-						{ label: 'Open from your own button', link: '/messenger/open-from-your-button/' },
-						{ label: 'Conversations and replies', link: '/messenger/conversations/' },
-						{ label: 'What visitors see', link: '/messenger/privacy/' },
-					],
-				},
-				{
-					label: 'Support form',
-					items: [
-						{ label: 'Add the form to your site', link: '/support-form/add-to-your-site/' },
-						{ label: 'Topics, fields and files', link: '/support-form/topics-and-fields/' },
-						{ label: 'After sending', link: '/support-form/after-sending/' },
-					],
-				},
-				{ label: 'API keys and allowed sites', link: '/api-keys/' },
-				{ label: 'Ticket rules', link: '/ticket-rules/' },
+				section('Getting started', 'getting-started'),
+				section('Customers', 'customers'),
+				section('Health scores', 'health-scores'),
+				section('Projects', 'projects'),
+				section('Customer portal', 'customer-portal'),
+				section('Support', 'support'),
+				section('Integrations', 'integrations'),
+				section('Settings', 'settings'),
+				section('Developers', 'developers', true),
 				{ label: 'Troubleshooting', link: '/troubleshooting/' },
-				{
-					label: 'Developers',
-					items: [
-						{ label: 'Embed reference', link: '/developers/embed-reference/' },
-						{ label: 'JavaScript API', link: '/developers/javascript-api/' },
-						{ label: 'Content Security Policy', link: '/developers/content-security-policy/' },
-						{ label: 'Metrics API', link: '/developers/metrics-api/' },
-					],
-				},
 			],
 		}),
 	],

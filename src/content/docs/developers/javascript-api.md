@@ -1,6 +1,8 @@
 ---
 title: JavaScript API
 description: Open and close Messenger from code, and prefill the visitor's name and email.
+sidebar:
+  order: 6
 ---
 
 ## `CustomerCatalystMessenger`
@@ -22,7 +24,7 @@ document.querySelector('#help-link').addEventListener('click', function (e) {
 
 If you call `open()` before Messenger has loaded its settings, it opens as soon as they arrive. When Messenger is off, or the page's site isn't on the key's list, `open()` does nothing.
 
-For buttons, the [`data-ccm-open` attribute](/messenger/open-from-your-button/) needs no JavaScript.
+For buttons, the [`data-ccm-open` attribute](/support/messenger/open-from-your-button/) needs no JavaScript.
 
 ## `window.ccMessengerSettings`
 

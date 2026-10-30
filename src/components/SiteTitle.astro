@@ -1,0 +1,32 @@
+---
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+---
+
+<div class="cc-site-title">
+	<Default />
+	<span class="cc-help-pill" aria-hidden="true">Help</span>
+</div>
+
+<style>
+	.cc-site-title {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		min-width: 0;
+	}
+	.cc-site-title :global(.site-title img) {
+		height: 1.875rem;
+	}
+	.cc-help-pill {
+		flex-shrink: 0;
+		padding: 0.1875rem 0.5rem;
+		border: 1px solid var(--cc-pill-border);
+		border-radius: 999px;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: 0.01em;
+	}
+</style>

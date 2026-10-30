@@ -1,26 +1,16 @@
 ---
-title: Support in CustomerCatalyst
-description: How to set up Support in CustomerCatalyst — email, Messenger and the support form.
+title: CustomerCatalyst Help
+description: Guides and answers for CustomerCatalyst — customers, health scores, projects, the customer portal, support, integrations and the API.
+template: splash
 tableOfContents: false
+editUrl: false
+lastUpdated: false
+pagefind: false
+hero:
+  title: How can we help?
+  tagline: Guides and answers for everything in CustomerCatalyst, from your first setup to the API.
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Home from '../../components/Home.astro';
 
-Support in CustomerCatalyst turns every customer question into a ticket your team answers in one place. Customers can reach you three ways:
-
-- **Email** — customers write to your support address and each email becomes a ticket.
-- **Messenger** — a chat-style launcher on your website. Visitors write to you, see your answers in the same window, and get them by email if they have left.
-- **Support form** — a form inside one of your pages, a popup from your own button, or a hosted page you link to.
-
-Messenger and the form open tickets just like email does, and the conversation continues by email. You set everything up under **Settings › Support settings**.
-
-## Start here
-
-<CardGrid>
-	<LinkCard title="Getting started" description="What you need before you switch a channel on." href="/getting-started/" />
-	<LinkCard title="Set up Messenger" description="Switch it on, choose its look and add it to your site." href="/messenger/set-up/" />
-	<LinkCard title="Add the support form" description="In a page, from your own button, or as a link." href="/support-form/add-to-your-site/" />
-	<LinkCard title="API keys and allowed sites" description="The key your website uses and where it may work." href="/api-keys/" />
-	<LinkCard title="Troubleshooting" description="Messenger or form doesn't show, emails, replies." href="/troubleshooting/" />
-	<LinkCard title="Developers" description="Embed attributes, JavaScript API, CSP and the Metrics API." href="/developers/embed-reference/" />
-</CardGrid>
+<Home />

@@ -1,6 +1,8 @@
 ---
 title: Embed reference
 description: Every attribute the Messenger and support form scripts read.
+sidebar:
+  order: 5
 ---
 
 Both widgets are plain script tags with no dependencies. They draw inside a Shadow DOM, so your page's styles don't change them (apart from the font, when you choose **Use my site's font**) and theirs don't leak into your page.
@@ -54,7 +56,7 @@ All requests go to `https://widget.customercatalyst.io` without cookies. The wid
 
 ## Sites and keys
 
-The widgets only answer on pages whose site is on the key's list; see [Allowed sites](/api-keys/#allowed-sites). The browser's `Origin` header decides, so a page opened from a file or inside a sandboxed frame doesn't work.
+The widgets only answer on pages whose site is on the key's list; see [Allowed sites](/settings/api-keys/#allowed-sites). The browser's `Origin` header decides, so a page opened from a file or inside a sandboxed frame doesn't work.
 
 ## Next to the tracking SDK
 
