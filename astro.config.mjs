@@ -10,8 +10,6 @@ const section = (label, directory, collapsed = false) => ({
 });
 
 export default defineConfig({
-	// Fetch a page when its link is hovered, so a sidebar click opens it at once.
-	prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 	site: 'https://help.customercatalyst.io',
 	integrations: [
 		starlight({
@@ -26,12 +24,13 @@ export default defineConfig({
 			head: [
 				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/inter-latin-400-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/inter-latin-500-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/inter-latin-600-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
 			],
 			lastUpdated: true,
 			customCss: [
-				'@fontsource/inter/400.css',
-				'@fontsource/inter/500.css',
-				'@fontsource/inter/600.css',
+				'./src/styles/fonts.css',
 				'./src/styles/custom.css',
 			],
 			expressiveCode: {

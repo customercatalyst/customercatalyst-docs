@@ -909,13 +909,3 @@ footer .meta a:hover {
 	margin-top: 0;
 }
 
-/* Page changes: the browser keeps the old page on screen until the new one is ready (Chrome, Safari 18+),
-   then swaps instantly — no white flash and no fade (a fade read as flicker). */
-@view-transition {
-	navigation: auto;
-}
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-	animation: none;
-}
