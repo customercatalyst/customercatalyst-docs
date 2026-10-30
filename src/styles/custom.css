@@ -206,14 +206,18 @@ site-search button[data-open-modal] {
 	}
 }
 .sl-menu-button {
-	display: grid;
-	place-items: center;
-	padding: 0;
 	border: 0;
 	border-radius: 0.5rem;
 	background: transparent;
 	box-shadow: none;
 	color: var(--sl-color-gray-2);
+}
+@media (max-width: 49.99rem) {
+	.sl-menu-button {
+		display: grid;
+		place-items: center;
+		padding: 0;
+	}
 }
 .sl-menu-button svg {
 	width: 1.125rem;
@@ -906,19 +910,12 @@ footer .meta a:hover {
 }
 
 /* Page changes: the browser keeps the old page on screen until the new one is ready (Chrome, Safari 18+),
-   so the sidebar and header don't flash on every click. Header and sidebar stay put; only content fades. */
-@media (prefers-reduced-motion: no-preference) {
-	@view-transition {
-		navigation: auto;
-	}
-	::view-transition-old(root),
-	::view-transition-new(root) {
-		animation-duration: 120ms;
-	}
+   then swaps instantly — no white flash and no fade (a fade read as flicker). */
+@view-transition {
+	navigation: auto;
 }
-header.header {
-	view-transition-name: cc-header;
-}
-.sidebar-pane {
-	view-transition-name: cc-sidebar;
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+	animation: none;
 }

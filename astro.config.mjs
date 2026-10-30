@@ -50,6 +50,7 @@ export default defineConfig({
 			},
 			components: {
 				SiteTitle: './src/components/SiteTitle.astro',
+				Sidebar: './src/components/Sidebar.astro',
 				ThemeSelect: './src/components/ThemeToggle.astro',
 				Search: './src/components/Search.astro',
 				PageTitle: './src/components/PageTitle.astro',
