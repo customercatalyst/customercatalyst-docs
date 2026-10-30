@@ -10,6 +10,8 @@ const section = (label, directory, collapsed = false) => ({
 });
 
 export default defineConfig({
+	// Fetch a page when its link is hovered, so a sidebar click opens it at once.
+	prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 	site: 'https://help.customercatalyst.io',
 	integrations: [
 		starlight({

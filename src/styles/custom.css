@@ -897,3 +897,21 @@ footer .meta a:hover {
 [data-has-hero] .sl-markdown-content > * + * {
 	margin-top: 0;
 }
+
+/* Page changes: the browser keeps the old page on screen until the new one is ready (Chrome, Safari 18+),
+   so the sidebar and header don't flash on every click. Header and sidebar stay put; only content fades. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 120ms;
+	}
+}
+header.header {
+	view-transition-name: cc-header;
+}
+.sidebar-pane {
+	view-transition-name: cc-sidebar;
+}
