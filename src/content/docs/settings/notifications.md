@@ -14,7 +14,7 @@ Open **Settings › Notifications**. These preferences apply only to you; every 
 
 ## What you get notified about
 
-Notifications are grouped: **Health score**, **Contacts**, **Engagement**, **Ongoing projects**, **Opportunity** and **Support**. Switch **Email** and **Bell** on or off for each one.
+Notifications are grouped: **Health score**, **Contacts**, **Engagement**, **Ongoing projects**, **Opportunity**, **Support** and **Survey**. Switch **Email** and **Bell** on or off for each one.
 
 The **Support** group:
 
@@ -26,3 +26,11 @@ The **Support** group:
 | **Tagged in ticket note** | A teammate mentions you in an internal note. |
 
 Tickets synced from HubSpot don't send the first three.
+
+The **Survey** group:
+
+| Notification | You get it when |
+|---|---|
+| **Survey detractor** | A contact of a customer you are the CSM of answers a survey with 0–6. The notification names the customer, the contact, the score and the survey, and opens the customer. |
+
+See [Surveys](/surveys/results/#detractor-alerts).

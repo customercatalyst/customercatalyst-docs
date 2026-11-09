@@ -314,8 +314,27 @@ site-search .dialog-frame {
 	--pagefind-ui-border: var(--sl-color-hairline);
 	outline: none !important;
 }
+/* Clear button: a small 32px icon button centred in the 3.5rem input row, not a full-height block. */
 #starlight__search .pagefind-ui__search-clear {
-	height: 3.5rem;
+	top: calc((3.5rem - 32px) / 2);
+	inset-inline-end: 12px;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	transition: background-color 150ms ease;
+}
+#starlight__search .pagefind-ui__search-clear::before {
+	-webkit-mask-size: 16px;
+	mask-size: 16px;
+}
+#starlight__search .pagefind-ui__search-clear:hover {
+	background-color: var(--sl-color-gray-6);
+}
+#starlight__search .pagefind-ui__search-clear:focus {
+	outline: none;
+}
+#starlight__search .pagefind-ui__search-clear:focus-visible {
+	box-shadow: inset 0 0 0 2px var(--sl-color-accent);
 }
 #starlight__search .pagefind-ui__drawer {
 	padding: 0.25rem 0.75rem 0.75rem;

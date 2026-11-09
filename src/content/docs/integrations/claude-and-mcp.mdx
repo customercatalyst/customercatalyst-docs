@@ -148,12 +148,14 @@ An API key doesn't expire. It works until you revoke it. If you lose it, revoke 
 | | Success plans | Success plans, their targets and stages | Yes |
 | Metrics | Metrics | Metric definitions and their values over time | No |
 | Support | Tickets | Support tickets and their status | Yes |
+| Workspace | Spaces | Kanban boards, their cards and projects | Yes |
+| Feedback | Surveys | NPS surveys, their rounds and responses | Yes |
 
 If you ask for something the connection wasn't granted, the client tells you it has no access to that data type. Add it under **Edit access**.
 
 ## What it can change
 
-A new connection can read and, where the data type supports it, create and update records. You can turn write access off per connection.
+A new connection can read and, where the data type supports it, create and update records. You can turn write access off per connection. What it can do with Spaces and Surveys is described [below](#spaces).
 
 - **You confirm each change.** Your AI client shows what it is about to do and asks you before it runs. The change is then made at once, not saved as a draft.
 - **It acts as you.** Changes are made in your name, with the same notifications, reminders and activity as in the app. You need the **Edit** permission in CustomerCatalyst to make changes.
@@ -162,14 +164,91 @@ A new connection can read and, where the data type supports it, create and updat
 - **CRM records.** Calls and meetings that came from your CRM can't be changed here; change them in the CRM. For other records from the CRM, the client warns you when a change would be replaced by the CRM's value at the next sync, and asks before going ahead.
 - **CRM tickets** can get internal notes, but replies and status changes happen in the CRM.
 
+### Spaces
+
+With **Spaces**, the client can read your boards (spaces, their stages and projects, and the cards on them) and:
+
+- create a space, and rename it;
+- add cards: a new card, or a card for a support ticket (by its ticket ID, for example *CAT-112*) or a task;
+- move a card to another stage, and edit a card's title, description, assignee, priority, due date, size and points;
+- add stages and change them: name, category, colour, WIP limit, ticket statuses, status on drop and position;
+- on a Project space: create a project, add cards to it, start it and complete it.
+
+It can't delete spaces, cards or stages. Moving a ticket card can change the ticket's status (and a Solved or Closed ticket may email the requester), and moving a task card can complete or reopen the task, so those moves also need **Tickets** or **Tasks** write access. See [Spaces](/spaces/).
+
+### Surveys
+
+With **Surveys**, the client can read your surveys, their results per round and the answers, and:
+
+- create a survey, always as a **Draft**;
+- change a survey's name, question (only before its first round), comment question, email subject and intro, thank-you message, audience (customers and contact roles) and, on a draft, its frequency.
+
+**It never sends a survey.** Sending a round or a test, and closing or deleting a survey, stay in CustomerCatalyst. See [Surveys](/surveys/).
+
+### When the client asks first
+
+Some changes are held back until you agree. The client tells you what would happen and only goes ahead when you say yes:
+
+- **WIP limit**: adding or moving cards would put a stage over its WIP limit.
+- **Stage changes**: changing a stage's category would mark cards done or not done, a stage's status on drop would become **Solved** or **Closed** (so later drops may email the requester), or a WIP limit would drop below the cards already in the stage.
+- **Survey audience**: changing who a survey goes to while its next round is already scheduled. The client tells you the date of that round and about how many contacts it would email.
+- **Completing a project**: the client confirms with you before completing it.
+
 ## Manage and revoke connections
 
 Under **Integrations › MCP servers**, the list shows every connection: browser sign-ins (**OAuth**) and API keys (**API key**), with the data types each one can read and how often it has been used.
 
-- **Edit access** changes a connection's **Read** and **Write** ticks. The change applies immediately; the client keeps working without reconnecting.
+- **Edit access** changes a connection's **Read** and **Write** ticks. The change applies immediately; see [After changing permissions](#after-changing-permissions).
 - **Revoke server** ends the connection at once. The client can no longer reach your data.
 
 Revoke a connection when you stop using a client, or if a key may have leaked.
+
+## After changing permissions
+
+When you save new permissions, the app shows *"Changes saved. The new permissions are active now. Your AI client only needs to reload its tool list."* Until it does, the client may not see tools you just granted, or still offer ones you took away.
+
+<Tabs>
+<TabItem label="Claude">
+
+<Steps>
+
+1. Open **Settings → Connectors**, open the **CustomerCatalyst** menu and choose **Refresh tool list**.
+2. Then start a new chat.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Claude Code">
+
+Run `/mcp`, pick **customercatalyst** and choose **Reconnect**. Or restart Claude Code.
+
+</TabItem>
+<TabItem label="ChatGPT">
+
+<Steps>
+
+1. Open **Settings → Apps & Connectors → CustomerCatalyst** and click **Refresh**.
+2. Then start a new chat.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Codex CLI">
+
+Restart your Codex session: exit, then run `codex` again.
+
+</TabItem>
+<TabItem label="Zed">
+
+In the Agent panel settings, turn the CustomerCatalyst server off and on again.
+
+</TabItem>
+<TabItem label="Other clients">
+
+Reconnect the server or restart your client so it loads the tool list again.
+
+</TabItem>
+</Tabs>
 
 <Aside>
 Each person connects their own client. A connection only ever sees your own organization's data.

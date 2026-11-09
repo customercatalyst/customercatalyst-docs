@@ -11,6 +11,10 @@ const section = (label, directory, collapsed = false) => ({
 
 export default defineConfig({
 	site: 'https://help.customercatalyst.io',
+	// Customer Journey became the Board view of Customers in the app.
+	redirects: {
+		'/customers/customer-journey/': '/customers/customer-board/',
+	},
 	integrations: [
 		starlight({
 			title: 'CustomerCatalyst Help',
@@ -61,9 +65,12 @@ export default defineConfig({
 				section('Getting started', 'getting-started'),
 				section('Customers', 'customers'),
 				section('Health scores', 'health-scores'),
+				// Projects, Spaces, Support, Surveys follow the app's sidebar order.
 				section('Projects', 'projects'),
-				section('Customer portal', 'customer-portal'),
+				section('Spaces', 'spaces'),
 				section('Support', 'support'),
+				section('Surveys', 'surveys'),
+				section('Customer portal', 'customer-portal'),
 				section('Integrations', 'integrations'),
 				section('Settings', 'settings'),
 				section('Developers', 'developers', true),

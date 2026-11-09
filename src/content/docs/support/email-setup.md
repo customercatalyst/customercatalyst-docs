@@ -11,7 +11,7 @@ The **Channels** tab of Support settings shows where you are: the Email card sho
 
 ## 1. Verify your sending domain
 
-1. Under **Sending domain**, enter the domain your team sends email from, like `yourcompany.com` (without `http://` or `www.`), and click **Add domain**.
+1. In Email settings, open the **Domain** tab. Under **Sending domain**, enter the domain your team sends email from, like `yourcompany.com` (without `http://` or `www.`), and click **Add domain**.
 2. You get two DNS records. Sign in where your domain's DNS is managed and add them:
    - a **TXT** record with the DKIM host and value,
    - a **CNAME** record with the Return-Path host and value.
@@ -28,7 +28,7 @@ Once your sending domain is verified, the **Support tickets** health metric swit
 
 ## 2. Set your support address
 
-Under **Support inbox**:
+On the **Support** tab, under **Support inbox**:
 
 1. Enter the **Sender name** customers see, like *Acme Support*.
 2. Enter the **Support address**. It is on your sending domain: you type the part before the `@`. Use letters, numbers, dots, dashes or underscores only.

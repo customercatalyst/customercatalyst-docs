@@ -98,6 +98,10 @@ For a phone call or another request that didn't come in by email, click **Create
 
 Emails to your support address become tickets on their own; you don't need to log them.
 
+## On a board
+
+You can also track tickets on a board, where moving a card changes the ticket's status. If your team has a **Support tickets** space, every new ticket gets a card there by itself, and the card follows the ticket's status. See [Tickets and tasks on a board](/spaces/tickets-and-tasks/#the-support-tickets-space-fills-itself).
+
 ## Who can do what
 
 Organization admins and customer success managers with edit rights can reply, change tickets, merge and create tickets. View-only users can read tickets. See [Team and permissions](/settings/team/).

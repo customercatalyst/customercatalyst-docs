@@ -45,6 +45,10 @@ You can also click **Mark as complete** inside the open task.
 
 Each person chooses whether these arrive by email, in the bell, or not at all, in [Notification settings](/settings/notifications/).
 
+## On a board
+
+You can also track tasks on a board, where moving a card into a completed stage completes the task: see [Spaces](/spaces/tickets-and-tasks/).
+
 ## Tasks from your CRM
 
 If your CRM is connected, its tasks are synced into CustomerCatalyst. The sync only reads from your CRM: changes made here are not sent back, and the next sync can overwrite them. Change synced tasks in your CRM. See [HubSpot](/integrations/hubspot/).

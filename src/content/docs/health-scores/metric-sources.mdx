@@ -7,12 +7,12 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-Three health metrics can be **Automatic** or **Manual**: Product usage, Engagement and Support tickets.
+Four health metrics can be **Automatic** or **Manual**: Product usage, Engagement, NPS and Support tickets.
 
 - **Automatic**: CustomerCatalyst calculates the value. A value entered by hand is replaced.
 - **Manual**: your team enters the value. CustomerCatalyst leaves it alone.
 
-CSM pulse and NPS are always entered by hand. See [Enter metric values by hand](/health-scores/manual-values/).
+CSM pulse is always entered by hand. See [Enter metric values by hand](/health-scores/manual-values/).
 
 ## What Automatic means for each metric
 
@@ -20,11 +20,13 @@ CSM pulse and NPS are always entered by hand. See [Enter metric values by hand](
 | --- | --- |
 | **Product usage** | Calculated every night from the customer's product usage metrics. |
 | **Engagement** | Calculated every night from the customer's engagement metrics. |
+| **NPS** | The average of each contact's latest survey answer in the last 12 months. Updates after each answer. The customer shows *Automatic · last 12 months · N contacts*. |
 | **Support tickets** | Counts the customer's open tickets. Updates whenever a ticket is opened, solved or closed. |
 
 Automatic only works once there is something to calculate from:
 
 - Product usage and Engagement need at least one metric of that type in **Settings › Company metrics**. See [Product usage and engagement metrics](/health-scores/metrics/).
+- NPS needs survey answers. Until a contact of the customer answers, its old value stays. A customer is switched to Automatic the first time it is included in a survey; if you set it back to Manual, it stays Manual. See [Surveys](/surveys/results/#nps-in-the-health-score).
 - Support tickets needs a verified sending domain in **Settings › Email settings**, or ticket sync from your CRM. See [Support](/support/).
 
 ## Set all customers at once
