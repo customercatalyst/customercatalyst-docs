@@ -12,6 +12,7 @@ The customer portal lets you run a [playbook](/projects/playbooks/) together wit
 A contact you invite gets a portal account. When they sign in they see:
 
 - **Projects**: the playbooks shared with them (*"Projects your team has shared with you"*), with status, owner, dates, current stage and progress.
+- **Spaces**: the spaces and projects shared with them, with only the cards you shared. See [Share a space](/spaces/sharing/) and [Share a project](/spaces/sharing/#share-a-project).
 - **Settings**: their account and their notification preferences.
 
 Inside a shared playbook they can tick off tasks, post messages, download and upload files, see who is on the team, and send a private message to the owner. They can't change the playbook itself. See [External users](/customer-portal/external-users/) for the full list.

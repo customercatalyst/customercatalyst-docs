@@ -1,11 +1,11 @@
 ---
 title: External users
-description: How your customer signs in to the portal, what they can do in a shared playbook, and which notifications they get.
+description: How your customer signs in to the portal, what they can do in a shared playbook or space, and which notifications they get.
 sidebar:
   order: 3
 ---
 
-A customer contact with a portal account is an **external user**. This page explains their side, so you can tell your customer what to expect.
+A customer contact with a portal account is an **external user**. So is an [external contributor](/settings/team/#external-contributors), someone outside your team and your customers whom you invited to work in Spaces. This page explains their side, so you can tell them what to expect.
 
 ## Signing in
 
@@ -34,6 +34,16 @@ They can:
 
 They can't create, edit or delete tasks, complete stages, change the owner, add or remove people, or see anything you haven't made visible.
 
+## Spaces
+
+**Spaces** shows the spaces shared with them, one tab per space. On each space they see the stages and only their own cards: for a customer's contact, the cards you shared with their company; for an external contributor, the cards you shared with them or assigned to them.
+
+They can move their cards (when their access is **Can move**), write comments and attach files to them. They can't add cards or see internal comments. Each comment shows who wrote it. See [Share a space](/spaces/sharing/#what-people-outside-your-team-can-do).
+
+When you share one project of a **Project** space with them, that space shows up under **Spaces** too. They see only the projects shared with them, and in each only the cards shared with their company or with them. They can move those cards between the project's stages and comment on them, but can't plan, start or complete the project. See [Share a project](/spaces/sharing/#share-a-project).
+
+An external contributor sees only **Spaces** and **Settings** in the portal, and lands on **Spaces** when they sign in.
+
 ## Settings
 
 Under **Settings** they have two items:
@@ -50,9 +60,17 @@ Only these notifications are available to external users:
 - **Task Approaches Due Date**: one day before one of their tasks is due.
 - **Tagged in playbook**: when someone mentions them.
 - **New message in playbook**: when someone posts a message they can see.
+- **Invited to space**: when they're added to a space or a project (new users get the invitation email instead). It names the project when you shared one.
+- **Assigned to space card**: when a card is assigned to them.
+- **New comment on space card**: when your team posts a comment on a card they see.
+- **Tagged in space card**: when someone mentions them in a card comment.
 
-They're never notified about internal notes or tasks hidden from them. Links in their notifications open the playbook in their portal.
+An external contributor (someone who isn't a customer's contact) only gets the four Spaces notifications, and sees only those in their notification settings.
+
+They're never notified about internal notes, internal comments or tasks hidden from them. Links in their notifications open the playbook or space in their portal.
 
 ## Removing an external user
 
 See [Share a playbook](/customer-portal/share-a-playbook/#remove-one-contact): remove them from one playbook on its **Team** tab, or from all playbooks with **Remove access** on the contact.
+
+To take someone out of a space, see [Share a space](/spaces/sharing/#invite-people-to-a-space). To remove an external contributor everywhere, see [Team and permissions](/settings/team/#remove-an-external-contributor).

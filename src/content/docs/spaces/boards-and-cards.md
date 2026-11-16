@@ -81,7 +81,7 @@ On the left:
 | Field | |
 |---|---|
 | **Stage** | Moves the card, the same as dragging it. |
-| **Assignee** | A teammate, or **Unassigned**. Their initials show on the card. |
+| **Assignee** | A teammate, or **Unassigned**. On a shared space also a contact of a customer the card is shared with, or an external contributor on the space. Their initials show on the card. |
 | **Priority** | **High**, **Medium** or **Low**. |
 | **Due date** | Shown on the card. |
 | **Size** | **S**, **M** or **L**, or **Not set**. |
@@ -89,6 +89,8 @@ On the left:
 | **Description** | Free text. |
 | **Labels** | Type a label and click **Add**. Click the **×** on a label to remove it. |
 | **Files** | Upload files to the card. Everyone on your team can open them. |
+| **Estimated hours** | A number. |
+| **Shared with** | The customers and external contributors who see this card, or *Only your team*. See [Share a space](/spaces/sharing/#choose-the-cards-they-see). |
 
 Stage, assignee, priority, size, labels and files are saved straight away. Title, description, due date and points are saved when you click **Save changes**.
 

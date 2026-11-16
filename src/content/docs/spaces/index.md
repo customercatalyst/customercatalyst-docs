@@ -7,7 +7,7 @@ sidebar:
 
 A **space** is a board for your team's work. Its columns are **stages**, and each piece of work is a **card** that you drag from stage to stage. Open **Spaces** in the left sidebar, under *"Your team's work, in motion"*.
 
-Your organization can have as many spaces as it likes. Each space shows as a tab at the top of the page; click a tab to open that space. Every space is visible to everyone in your organization.
+Your organization can have as many spaces as it likes. Each space shows as a tab at the top of the page; click a tab to open that space. Every space is visible to everyone in your organization. You can also share a space, card by card, with your customers' contacts and your external contributors; see [Share a space](/spaces/sharing/).
 
 ## The three types of space
 
@@ -50,6 +50,7 @@ Click a card on the board, or its title in the list, to open it.
 |---|---|
 | See spaces and cards | Any user of your organization. |
 | Create and edit spaces and stages, add and move cards, change card details, comment, plan and run projects | **Edit** permission (Organization Admin or Customer Success Manager). |
+| Share a space and its cards with people outside your team | **Edit** permission. |
 | Delete a card | **Delete** permission. |
 | Delete a space | Organization Admin with **Delete** permission. |
 

@@ -30,7 +30,7 @@ At the top of a Project space:
 
 - **Select project** switches between the space's active and planned projects, active first. Tick **Show completed** next to it to list completed projects too. The space opens on the active project, or on the newest planned one when none is active.
 - The project's status, its goal, and **Cards**, **Story points**, **Business points**, **Done** (done cards out of all), **Dates** and **Duration**.
-- The buttons **New project**, **Edit project**, **Start project**, **Complete project** and **Plan project**.
+- The buttons **New project**, **Edit project**, **Start project**, **Complete project**, **Share** and **Plan project**.
 
 ## Plan a project
 
@@ -69,3 +69,20 @@ The open card shows **Project:** with the project's name; click it to go to the 
 *"Cards in a Completed stage stay in this project. Return to backlog takes the rest out of every project."* Cards taken out of a project stay on their own spaces, where they were. Cards moved to a planned project keep their stage.
 
 A completed project keeps its done cards, so you can look back at it: tick **Show completed** and pick it in **Select project**. It is read-only: you can't plan, start or edit it, or move its cards. When no project is active, the space shows *"No active project"*: start or plan a project, or pick a past one.
+
+## Share a project with your customer
+
+Click **Share** in the project header to share this one project with your customers' contacts or your external contributors. The rest of the space and its other projects stay private. Then share the cards they should see from each card's **Shared with**. Step by step: [Share a project](/spaces/sharing/#share-a-project).
+
+On a shared project:
+
+| | Your team | People you shared the project with |
+|---|---|---|
+| See the project | Every project and every card | Only this project, and only the cards shared with their company or with them |
+| Comments | All, including internal ones | All except internal ones; they see who wrote each one |
+| Move cards between stages | Yes | Yes, with **Can move** access, while the project isn't completed |
+| Comment and attach files to comments | Yes | Yes |
+| Plan, start, complete, reopen, create or edit projects | Yes | No |
+| Add or remove cards | Yes | No |
+
+They work in the customer portal, under **Spaces**. See [External users](/customer-portal/external-users/#spaces).
