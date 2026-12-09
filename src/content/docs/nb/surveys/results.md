@@ -15,7 +15,7 @@ Rundevelgeren øverst viser **Siste runde** som standard. Velg **Alle runder** f
 
 Fanen **Svar** viser alle svarene.
 
-- Kortene øverst teller **Alle svar**, **Promotører (9-10)**, **Passive (7-8)** og **Kritikere (0-6)**. Klikk på et kort for å vise bare den gruppen.
+- Kortene øverst teller **Alle svar**, **Ambassadører (9-10)**, **Passive (7-8)** og **Kritikere (0-6)**. Klikk på et kort for å vise bare den gruppen.
 - **Søk i svar** finner svar på kontaktnavn, kundenavn eller kommentar.
 - **Filtre** avgrenser på gruppe, **Firma** og **CSM** (kundens CSM da undersøkelsen ble sendt). Klikk **Bruk**, eller **Tøm** for å fjerne filtrene.
 - Sorteringsknappen sorterer etter **Nyeste først**, **Eldste først**, **Score høy–lav** eller **Score lav–høy**.

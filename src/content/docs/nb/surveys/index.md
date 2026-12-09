@@ -15,7 +15,7 @@ Hvert svar havner i en gruppe:
 
 | Gruppe | Score |
 |---|---|
-| **Promotører** | 9–10 |
+| **Ambassadører** | 9–10 |
 | **Passive** | 7–8 |
 | **Kritikere** | 0–6 |
 
