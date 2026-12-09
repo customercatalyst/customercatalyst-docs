@@ -1,0 +1,124 @@
+---
+title: Kundesiden
+description: Hva hver fane på kundesiden viser, og hvordan du redigerer kunden.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Klikk på en kunde i [kundelisten](/nb/customers/customer-list/) for å åpne siden til kunden. Klikk **Tilbake** for å gå tilbake til listen.
+
+## Toppen av siden
+
+Øverst på siden ser du kundens logo og navn, status (**Aktiv** eller **Tapt**) og hvor lenge kunden har hatt denne statusen. Ved siden av står kundens tagger. Se [Tagger på kunder](/nb/customers/tags/).
+
+## Faner
+
+Siden har sju faner: **Oversikt**, **Kundehelse**, **Inntekt**, **Suksessplaner**, **Playbooks**, **Kontakter** og **Undersøkelser**. De tre siste viser hvor mange åpne elementer de inneholder.
+
+### Oversikt
+
+Alt om kunden på én skjerm:
+
+- **Kundetype** og **Sammendrag**
+- **Oppgaver med frist denne uken**
+- **Kontakter** og **Team** (ansvarlig CSM og teammedlemmer)
+- **Helsescore**, med endringen **mot forrige måned**
+- **Livssyklusfase** og **Fornyelsesdato**
+- **Hovedprodukt**, **Tilleggsprodukter** og **Antall lisenser**
+- grafen over helsescore-utviklingen og eventuelle metrikkgrafer administratoren har satt opp
+- kundens playbooks, suksessplaner og muligheter
+
+Nederst ligger kundens arbeid og historikk, i faner:
+
+| Fane | Hva den inneholder | Knapp |
+| --- | --- | --- |
+| **Oppgaver** | Kundens oppgaver. | **Opprett oppgave** |
+| **E-post** | E-poster med denne kunden, gruppert etter måned. | — |
+| **Notater** | Notater om kunden. | **Opprett notat** |
+| **Saker** | Kundens kundestøttesaker. Se [Kundestøtte](/nb/support/). | — |
+| **Møter** | Møter med kunden. | **Logg møte** |
+| **Samtaler** | Samtaler med kunden. | **Logg samtale** |
+| **Filer** | Filer du lagrer på kunden. | **Last opp ny fil** |
+| **Aktivitet** | En tidslinje over alt som har skjedd med kunden. | — |
+
+Se [Notater og filer](/nb/customers/notes-and-files/).
+
+<Aside>
+E-poster vises her når de kommer fra CRM-systemet, eller når du setter e-postsporingsadressen din som blindkopi (BCC) eller videresender til den. Du finner adressen under **Innstillinger › E-postinnstillinger**.
+</Aside>
+
+### Kundehelse
+
+Hvordan helsescoren er bygd opp for denne kunden.
+
+- Hver av de fem metrikkene (Produktbruk, Engasjement, CSM-puls, NPS, Kundestøttesaker) med vekt, verdi fra 0 til 10 og om den er **Automatisk** eller **Manuell**. Kundestøttesaker viser antall åpne saker. En metrikk uten verdi viser **I/T**.
+- **Helsescore-utvikling**: scoren over tid. Bruk **Siste 90 dager**, **Siste 30 dager** eller velg dine egne datoer.
+
+For å bytte en metrikk mellom Automatisk og Manuell for denne kunden, se [Kilder for metrikker](/nb/health-scores/metric-sources/).
+
+### Inntekt
+
+Kundens inntekt i inntektstypen du foretrekker (MRR eller ARR): totalen, hovedabonnementet og utvidelser, og **Totalt inntektspotensial**. Fanen viser også produkter, lisenser og fornyelsesdato og grafen **Vektet pipeline per fase**.
+
+Under dem ligger to faner, hver med antall: **Salgsmuligheter** (kundens muligheter) og **Timer logget**.
+
+#### Timer logget
+
+Fakturerbart engangsarbeid for denne kunden, for eksempel en workshop eller et tilpasset oppsett. Loggede timer er aldri en del av ARR eller MRR.
+
+<Steps>
+
+1. Velg **Dato**.
+2. Skriv inn **Tidsbruk (timer)**, for eksempel `1.5`. Tiden rundes opp til nærmeste 15 minutter; skjemaet viser den avrundede tiden og beløpet, for eksempel *«Avrundet til 1t 45m · EUR 175,00 å fakturere»* for 1,6 timer med sats 100.
+3. Kontroller **Timepris**. Den starter på firmaets standard timepris, i firmaets valuta. Se [Firmainnstillinger](/nb/settings/company/#standard-timepris).
+4. Velg hvem den er **Registrert av** (deg, til å begynne med), og beskriv **Utført arbeid**.
+5. Klikk **Legg til**.
+
+</Steps>
+
+Listen viser **Dato**, **Utført arbeid**, **Registrert av**, **Timer**, **Sats**, **Beløp** (avrundede timer × sats) og **Fakturert** for hver føring. Klikk på bryteren **Fakturert** når du har fakturert en føring; datoen lagres. Linjen under listen summerer: loggede timer, beløpet som gjenstår å fakturere og beløpet som allerede er fakturert.
+
+- Redigeringsikonet åpner **Rediger timeføring**: endre et hvilket som helst felt, også **Fakturert**, og klikk **Lagre**. Beløpet regnes ut på nytt.
+- Sletteikonet spør *«Fjerne denne timeføringen?»*. Klikk **Fjern**.
+
+Du trenger redigeringstillatelse for å logge, endre eller fjerne timer.
+
+### Suksessplaner
+
+Tall for **Aktive suksessplaner**, **Suksessplaner i rute**, **Suksessplaner på etterskudd** og **Total fremdrift**, og listen over kundens suksessplaner. Se [Suksessplaner](/nb/projects/success-plans/).
+
+### Playbooks
+
+Tall for **Aktive playbooks**, **Playbooks i gang**, **Forfalte playbooks** og **Total fremdrift**, og listen over kundens playbooks. Se [Playbooks](/nb/projects/playbooks/).
+
+### Kontakter
+
+Personene hos denne kunden. Se [Kontakter](/nb/customers/contacts/).
+
+### Undersøkelser
+
+Alle svar på undersøkelser fra kundens kontakter, nyeste først: **Kontakt**, **Undersøkelsesrunde**, **Score**, **Kommentar** og **Dato**. Tittelen viser hvor mange svar det er.
+
+- **Alle kontakter** snevrer inn listen til én kontakt.
+- **Oppdater** henter svar som har kommet inn mens siden var åpen, maks én gang i minuttet.
+- Velg **10**, **20**, **50** eller **100 per side** nederst.
+
+Se [Undersøkelser](/nb/surveys/results/#på-kundens-side).
+
+## Rediger kunden
+
+<Steps>
+
+1. Klikk **Rediger kunde** øverst på siden.
+2. Endre feltene du trenger: navn, sammendrag, status, livssyklusfase, type, ansvarlig CSM, teammedlemmer, produkter, lisenser og fornyelse.
+3. Klikk **Lagre endringer**.
+
+</Steps>
+
+Det samme skjemaet inneholder de manuelle verdiene for helsemetrikkene. Se [Legg inn metrikkverdier manuelt](/nb/health-scores/manual-values/).
+
+<Aside type="note">
+Du trenger redigeringstillatelse for å se **Rediger kunde**.
+</Aside>

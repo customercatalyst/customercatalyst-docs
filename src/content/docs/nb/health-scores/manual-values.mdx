@@ -1,0 +1,39 @@
+---
+title: Legg inn metrikkverdier manuelt
+description: Angi CSM-puls, NPS og eventuelle manuelle metrikker for en kunde.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Noen helsemetrikker legges inn av teamet ditt:
+
+- **CSM-puls**, alltid. Det er teamets egen vurdering av kunden.
+- **Produktbruk**, **Engasjement**, **NPS** og **Kundestøttesaker**, når kunden har dem satt til **Manuell**. Se [Kilder for metrikker](/nb/health-scores/metric-sources/).
+
+## Legg inn eller endre en verdi
+
+<Steps>
+
+1. Åpne kunden og klikk **Rediger kunde**.
+2. Finn glidebryterne for metrikkene: **Produktbruk**, **Engasjement**, **CSM-puls** og **NPS**. Dra en glidebryter til en verdi fra 0 til 10.
+3. For **Kundestøttesaker (siste 30 dager)** skriver du inn antall åpne saker.
+4. Klikk **Lagre endringer**.
+
+</Steps>
+
+Helsescoren beregnes på nytt så snart du lagrer.
+
+- For å fjerne en verdi klikker du **Tøm verdi** ved siden av den.
+- En glidebryter er grået ut når metrikken er satt til **Automatisk** for denne kunden. Bytt den til Manuell først hvis du vil legge den inn selv.
+
+<Aside type="tip">
+Bli enige i teamet om hva hver verdi for CSM-puls betyr, slik at scorene kan sammenlignes mellom CSM-er.
+</Aside>
+
+<Aside type="note">
+Du trenger redigeringstillatelse for å endre metrikkverdier.
+</Aside>
+
+Se [Slik fungerer scoren](/nb/health-scores/how-scores-work/).

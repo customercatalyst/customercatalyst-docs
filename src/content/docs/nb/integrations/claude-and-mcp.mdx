@@ -1,0 +1,263 @@
+---
+title: Claude og andre KI-klienter
+description: Koble Claude, Claude Code, ChatGPT og andre KI-klienter til CustomerCatalyst-dataene dine, velg hva de kan se og endre, og trekk tilbake tilgangen.
+sidebar:
+  order: 6
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+CustomerCatalyst har en MCP-server, en standard måte for KI-klienter å jobbe med eksterne data på. Koble KI-klienten din til den, så kan du spørre om kundene dine («hvilke kontoer fornyes neste måned og har åpne saker?») eller be den logge en samtale eller opprette en oppgave for deg.
+
+- En tilkobling handler **som deg**, og bare i organisasjonen din.
+- Du velger hvilke datatyper den kan bruke, og om den bare kan lese dem eller også opprette og oppdatere poster.
+- Du kan endre eller trekke tilbake en tilkobling når som helst.
+
+Serveradressen er:
+
+```
+https://mcp.customercatalyst.io
+```
+
+Du finner den, og stegene for hver klient, under **Integrasjoner › MCP-servere**.
+
+## Koble til med nettleseren
+
+Claude, Claude Code, ChatGPT, Codex CLI og Zed logger deg inn via nettleseren. Du trenger ikke å kopiere noen nøkkel.
+
+<Tabs>
+<TabItem label="Claude">
+
+<Steps>
+
+1. Åpne **Settings → Connectors → Add custom connector** i Claude.
+2. Lim inn serveradressen.
+3. Gå gjennom tillatelsene i CustomerCatalyst-vinduet som åpnes, og godkjenn.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Claude Code">
+
+<Steps>
+
+1. Kjør:
+
+   ```bash
+   claude mcp add --transport http customercatalyst https://mcp.customercatalyst.io
+   ```
+
+2. Kjør `/mcp` i Claude Code og velg **Authenticate**.
+3. Gå gjennom tillatelsene i nettleseren og godkjenn.
+
+</Steps>
+
+</TabItem>
+<TabItem label="ChatGPT">
+
+Tilgjengelig i utviklermodusen i ChatGPT.
+
+<Steps>
+
+1. Slå på **Settings → Connectors → Developer mode**.
+2. Legg til en connector og lim inn serveradressen.
+3. Gå gjennom tillatelsene og godkjenn.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Codex CLI">
+
+<Steps>
+
+1. Kjør begge kommandoene:
+
+   ```bash
+   codex mcp add customercatalyst --url https://mcp.customercatalyst.io
+   codex mcp login customercatalyst
+   ```
+
+2. Godkjenn tillatelsene i nettleservinduet som åpnes.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Zed">
+
+<Steps>
+
+1. Åpne **Settings → AI → MCP Servers**.
+2. Legg til en server og lim inn serveradressen.
+3. Gå gjennom tillatelsene og godkjenn.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Menyene i klientene over kan endre seg. Hvis et steg ikke stemmer, følger du klientens egen hjelp for å legge til en ekstern MCP-server.
+
+### Hva du godkjenner
+
+Nettleseren åpner en side fra CustomerCatalyst. Logg inn hvis du blir bedt om det. Siden viser navnet på klienten som ber om tilgang, og lister opp datatypene, gruppert som i tabellen under. Velg hva klienten kan bruke, og klikk **Tillat**.
+
+Når klienten er tilkoblet, holder den seg innlogget av seg selv. Kobler du til samme klient igjen, står det **Koble til på nytt** på knappen, og datatypene du ga tilgang til sist, er allerede huket av.
+
+## Koble til med en API-nøkkel
+
+For klienter som ikke kan åpne en nettleser for å logge inn, bruker du en API-nøkkel.
+
+<Steps>
+
+1. Under **Integrasjoner › MCP-servere** går du til **Koble til med API-nøkkel** og klikker **Opprett API-nøkkel**.
+2. Gi den en etikett (opptil 30 tegn), for eksempel navnet på klienten.
+3. Huk av for **Lese** og, der det er mulig, **Skrive** for hver datatype klienten trenger. Gi så lite tilgang som mulig.
+4. Kopier nøkkelen. **Den vises bare én gang** og kan ikke hentes fram senere. Ikke del den, og ikke legg den inn i et kodelager.
+5. Legg til serveren i klienten din med nøkkelen som en `Authorization`-header. De fleste klienter tar imot denne JSON-en:
+
+   ```json
+   {
+     "mcpServers": {
+       "customercatalyst": {
+         "url": "https://mcp.customercatalyst.io",
+         "headers": { "Authorization": "Bearer <YOUR_KEY>" }
+       }
+     }
+   }
+   ```
+
+</Steps>
+
+En API-nøkkel utløper ikke. Den virker til du trekker den tilbake. Mister du den, trekker du den tilbake og oppretter en ny.
+
+## Datatyper
+
+| Gruppe | Datatype | Hva den dekker | Skrive |
+|---|---|---|---|
+| Kontoer og personer | Kunder | Kontoer, helsescorene og inntektene deres | Ja |
+| | Kontakter | Personer hos kundekontoene dine | Ja |
+| | Teammedlemmer | Navnene på teammedlemmene dine, for å vise hvem som er ansvarlig for hva | Nei |
+| Engasjement | Samtaler | Samtaler som er logget på kunder | Ja |
+| | Møter | Møter og hvem som deltok | Ja |
+| | Oppgaver | Oppgaver, ansvarlige og frister | Ja |
+| Innhold | Notater | Notater og kommentarene som er skrevet på playbooks | Ja |
+| | E-poster | Hvem som sendte e-post til hvem og når, med e-postadressene. Selve meldingsteksten leses aldri. | Nei |
+| Salg | Muligheter | Avtaler og pipelinen | Ja |
+| | Inntekter | Inntektshendelser og produktene bak dem | Nei |
+| Suksessstyring | Playbooks | Pågående playbooks og malene de kommer fra | Ja |
+| | Suksessplaner | Suksessplaner, målene og fasene deres | Ja |
+| Metrikker | Metrikker | Metrikkdefinisjoner og verdiene deres over tid | Nei |
+| Kundestøtte | Saker | Kundestøttesaker og statusen deres | Ja |
+| Arbeidsflate | Spaces | Kanban-tavler, kortene og prosjektene deres | Ja |
+| Tilbakemeldinger | Undersøkelser | NPS-undersøkelser, rundene og svarene deres | Ja |
+
+Hvis du spør om noe tilkoblingen ikke har fått tilgang til, sier klienten at den ikke har tilgang til den datatypen. Legg den til under **Rediger tilgang**.
+
+## Hva den kan endre
+
+En ny tilkobling kan lese og, der datatypen støtter det, opprette og oppdatere poster. Du kan slå av skrivetilgang for hver tilkobling. Hva den kan gjøre med Spaces og Undersøkelser, er beskrevet [under](#spaces).
+
+- **Du bekrefter hver endring.** KI-klienten viser hva den skal til å gjøre, og spør deg før den gjør det. Endringen gjøres så med en gang, ikke lagret som utkast.
+- **Den handler som deg.** Endringene gjøres i ditt navn, med de samme varslene, påminnelsene og den samme aktiviteten som i appen. Du trenger tillatelsen **Rediger** i CustomerCatalyst for å gjøre endringer.
+- **Den sletter ikke.** Det eneste den kan fjerne, er en deltaker fra en samtale eller et møte, et medlem fra en playbook, og deling av en playbook med kunden.
+- **To handlinger sender e-post** til personer utenfor teamet ditt: svar på en kundestøttesak, og deling av en playbook med kundens kontakter. Sjekk teksten og mottakerne før du bekrefter.
+- **Poster fra CRM-et.** Samtaler og møter som kom fra CRM-et, kan ikke endres her. Endre dem i CRM-et. For andre poster fra CRM-et advarer klienten deg når en endring vil bli overskrevet av verdien i CRM-et ved neste synkronisering, og spør før den fortsetter.
+- **Saker fra CRM-et** kan få interne notater, men svar og statusendringer gjøres i CRM-et.
+
+### Spaces
+
+Med **Spaces** kan klienten lese tavlene dine (Spaces, fasene og prosjektene deres, og kortene på dem) og:
+
+- opprette en Space og gi den nytt navn,
+- legge til kort: et nytt kort, eller et kort for en kundestøttesak (med saks-ID-en, for eksempel *CAT-112*) eller en oppgave,
+- flytte et kort til en annen fase, og redigere tittel, beskrivelse, ansvarlig, prioritet, frist, størrelse og poeng på et kort,
+- legge til faser og endre dem: navn, kategori, farge, WIP-grense, saksstatuser, status ved slipp og plassering,
+- i en Prosjekt-Space: opprette et prosjekt, legge til kort i det, starte det og fullføre det.
+
+Den kan ikke slette Spaces, kort eller faser. Når et kort for en sak flyttes, kan sakens status endres (og en sak som blir Løst eller Lukket, kan sende e-post til innsenderen), og når et kort for en oppgave flyttes, kan oppgaven fullføres eller gjenåpnes. Slike flyttinger krever derfor også skrivetilgang til **Saker** eller **Oppgaver**. Se [Spaces](/nb/spaces/).
+
+### Undersøkelser
+
+Med **Undersøkelser** kan klienten lese undersøkelsene dine, resultatene per runde og svarene, og:
+
+- opprette en undersøkelse, alltid som **Utkast**,
+- endre en undersøkelses navn, spørsmål (bare før første runde), kommentarspørsmål, e-postemne og intro, takkemelding, mottakere (kunder og kontaktroller) og, på et utkast, hyppigheten.
+
+**Den sender aldri en undersøkelse.** Å sende en runde eller en test, og å lukke eller slette en undersøkelse, gjør du i CustomerCatalyst. Se [Undersøkelser](/nb/surveys/).
+
+### Når klienten spør først
+
+Noen endringer holdes tilbake til du sier ja. Klienten forteller deg hva som vil skje, og fortsetter bare når du godtar det:
+
+- **WIP-grense**: å legge til eller flytte kort vil gi en fase flere kort enn WIP-grensen.
+- **Endringer i faser**: å endre kategorien til en fase vil merke kort som ferdige eller ikke ferdige, statusen ved slipp for en fase vil bli **Løst** eller **Lukket** (slik at senere slipp kan sende e-post til innsenderen), eller en WIP-grense vil bli lavere enn antall kort som allerede er i fasen.
+- **Mottakere av en undersøkelse**: å endre hvem en undersøkelse går til mens neste runde allerede er planlagt. Klienten forteller deg datoen for runden og omtrent hvor mange kontakter den vil sende e-post til.
+- **Fullføre et prosjekt**: klienten bekrefter med deg før den fullfører det.
+
+## Administrer og trekk tilbake tilkoblinger
+
+Under **Integrasjoner › MCP-servere** viser listen alle tilkoblinger: innlogging via nettleser (**OAuth**) og API-nøkler (**API-nøkkel**), med datatypene hver av dem kan lese og hvor ofte den er brukt.
+
+- **Rediger tilgang** endrer avhukingene for **Lese** og **Skrive** på en tilkobling. Endringen gjelder med en gang. Se [Etter at du har endret tillatelser](#etter-at-du-har-endret-tillatelser).
+- **Trekk tilbake server** avslutter tilkoblingen med en gang. Klienten kommer ikke lenger til dataene dine.
+
+Trekk tilbake en tilkobling når du slutter å bruke en klient, eller hvis en nøkkel kan ha kommet på avveie.
+
+## Etter at du har endret tillatelser
+
+Når du lagrer nye tillatelser, viser appen at endringene er lagret og at de nye tillatelsene gjelder nå. KI-klienten din trenger bare å laste inn verktøylisten sin på nytt. Fram til den gjør det, ser klienten kanskje ikke verktøy du nettopp har gitt tilgang til, eller den tilbyr fortsatt verktøy du har tatt bort.
+
+<Tabs>
+<TabItem label="Claude">
+
+<Steps>
+
+1. Åpne **Settings → Connectors**, åpne menyen for **CustomerCatalyst** og velg **Refresh tool list**.
+2. Start deretter en ny chat.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Claude Code">
+
+Kjør `/mcp`, velg **customercatalyst** og velg **Reconnect**. Eller start Claude Code på nytt.
+
+</TabItem>
+<TabItem label="ChatGPT">
+
+<Steps>
+
+1. Åpne **Settings → Apps & Connectors → CustomerCatalyst** og klikk **Refresh**.
+2. Start deretter en ny chat.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Codex CLI">
+
+Start Codex-økten på nytt: avslutt, og kjør `codex` igjen.
+
+</TabItem>
+<TabItem label="Zed">
+
+Slå CustomerCatalyst-serveren av og på igjen i innstillingene for Agent-panelet.
+
+</TabItem>
+<TabItem label="Andre klienter">
+
+Koble til serveren på nytt eller start klienten på nytt, slik at den laster inn verktøylisten igjen.
+
+</TabItem>
+</Tabs>
+
+<Aside>
+Hver person kobler til sin egen klient. En tilkobling ser aldri annet enn dataene til din egen organisasjon.
+</Aside>
+
+## Begrensninger
+
+- **E-poster:** klienten ser hvem som sendte e-post til hvem og når, men aldri meldingsteksten.
+- **Arkiverte kunder** regnes som slettet.
+- **Hastighet:** opptil 120 forespørsler per minutt per tilkobling. Utover det blir klienten bedt om å vente litt.
+
+Tekniske detaljer finner du i [MCP-referansen](/nb/developers/mcp/).

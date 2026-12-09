@@ -1,0 +1,46 @@
+---
+title: Synkronisering
+description: Når CRM-et ditt synkroniseres, hvordan du starter en synkronisering selv, og hva en synkronisering endrer i CustomerCatalyst.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+En synkronisering kopierer data fra CRM-et ditt til CustomerCatalyst. Den endrer ingenting i CRM-et.
+
+## Den første importen
+
+Rett etter at du har koblet til, står det **Importer kunder og synkroniser** på knappen på siden for CRM-et. Klikk på den for å hente inn alt for datatypene som er slått på. Store CRM-er kan ta litt tid. Du kan forlate siden.
+
+## Hver natt
+
+Etter den første importen synkroniserer hver tilkobling av seg selv én gang i natten, mellom 01:00 og 05:00 UTC. En tilkobling synkroniseres på samme tid hver natt.
+
+## Synkroniser nå
+
+For å synkronisere med en gang åpner du siden for CRM-et under **Integrasjoner** og klikker **Synkroniser nå**.
+
+- Mens den kjører, står det **Synkroniserer...** på knappen, og hver datatype viser **I kø** eller **Synkroniserer...** med fremdriften.
+- Når en synkronisering har startet, kan den neste starte 5 minutter senere. Fram til da ser du **Neste synkronisering tilgjengelig** med klokkeslettet.
+- **Sist synkronisert** viser når den siste synkroniseringen ble ferdig. **Vis historikk** viser tidligere synkroniseringer.
+
+## Hva en synkronisering gjør
+
+- **Den leser bare det som er endret.** Hver synkronisering ber CRM-et om poster som er endret siden forrige synkronisering.
+- **Den kjører i fast rekkefølge.** Først kobles ansvarlige til teamet ditt, så kunder, så kontakter, og deretter samtaler, møter, oppgaver, saker, notater og muligheter, slik at hver post knyttes til riktig kunde og riktige personer.
+- **Den oppretter og oppdaterer.** Nye poster fra CRM-et legges til, og endrede poster oppdateres i henhold til [feltkoblingen](/nb/integrations/field-mapping/) din.
+- **Den sletter eller arkiverer aldri.** Når du sletter eller arkiverer en post i CRM-et, fjernes den ikke fra CustomerCatalyst. Arkiver den selv i CustomerCatalyst hvis du ikke lenger trenger den.
+- **Den hopper over det den ikke har lov til å lese.** Hvis tilkoblingen mangler en tillatelse for en datatype, hoppes den typen over, og resten synkroniseres som vanlig. Administratorer ser en merknad om å [koble til på nytt](/nb/integrations/hubspot/#manglende-tillatelser-og-ny-tilkobling).
+
+<Aside>
+Hvis du sletter en synkronisert post i CustomerCatalyst, kommer den tilbake neste gang den endres i CRM-et.
+</Aside>
+
+## Kunder som ikke importeres
+
+Et firma eller en organisasjon i CRM-et blir bare kunde hvis det passer med regelen din for **Kundestatus** (se [HubSpot](/nb/integrations/hubspot/#velg-hvilke-firmaer-som-blir-kunder) eller [Pipedrive](/nb/integrations/pipedrive/#velg-hvilke-organisasjoner-som-blir-kunder)). Kontakter og aktivitet for et firma som ikke importeres, knyttes ikke til noen kunde.
+
+## Helsescorer
+
+Helsescorene beregnes på nytt hver natt ut fra de nyeste dataene. Se [Slik fungerer scorene](/nb/health-scores/how-scores-work/).

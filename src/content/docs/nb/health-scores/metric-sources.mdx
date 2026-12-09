@@ -1,0 +1,75 @@
+---
+title: Kilder for metrikker
+description: Velg om CustomerCatalyst beregner en metrikk eller om teamet legger den inn, for alle kunder eller én.
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Fire helsemetrikker kan være **Automatisk** eller **Manuell**: Produktbruk, Engasjement, NPS og Kundestøttesaker.
+
+- **Automatisk**: CustomerCatalyst beregner verdien. En verdi som er lagt inn manuelt, erstattes.
+- **Manuell**: teamet ditt legger inn verdien. CustomerCatalyst rører den ikke.
+
+CSM-puls legges alltid inn manuelt. Se [Legg inn metrikkverdier manuelt](/nb/health-scores/manual-values/).
+
+## Hva Automatisk betyr for hver metrikk
+
+| Metrikk | Når den er Automatisk |
+| --- | --- |
+| **Produktbruk** | Beregnes hver natt fra kundens metrikker for produktbruk. |
+| **Engasjement** | Beregnes hver natt fra kundens metrikker for engasjement. |
+| **NPS** | Gjennomsnittet av hver kontakts siste svar på en undersøkelse de siste 12 månedene. Oppdateres etter hvert svar. Kunden viser *Automatisk · siste 12 måneder · N kontakter*. |
+| **Kundestøttesaker** | Teller kundens åpne saker. Oppdateres hver gang en sak åpnes, løses eller lukkes. |
+
+Automatisk fungerer først når det finnes noe å beregne fra:
+
+- Produktbruk og Engasjement trenger minst én metrikk av den typen under **Innstillinger › Firmamålinger**. Se [Metrikker for produktbruk og engasjement](/nb/health-scores/metrics/).
+- NPS trenger svar på undersøkelser. Til en kontakt hos kunden svarer, beholdes den gamle verdien. En kunde byttes til Automatisk første gang den tas med i en undersøkelse; setter du den tilbake til Manuell, forblir den Manuell. Se [Undersøkelser](/nb/surveys/results/#nps-i-helsescoren).
+- Kundestøttesaker trenger et verifisert avsenderdomene under **Innstillinger › E-postinnstillinger**, eller synkronisering av saker fra CRM-systemet. Se [Kundestøtte](/nb/support/).
+
+## Angi for alle kunder samtidig
+
+<Steps>
+
+1. Åpne **Innstillinger › Helsescore** og bla ned til **Kilder for måltall**.
+2. På kortet for metrikken klikker du **Sett alle til Automatisk** eller **Sett alle til Manuell**.
+3. Klikk **Bekreft**.
+
+</Steps>
+
+Hvert kort viser dagens fordeling, for eksempel *Alle automatiske*, *Alle manuelle* eller *Blandet: 42 automatiske, 8 manuelle*.
+
+Dette gjelder alle kundene dine, også dem du har satt én og én. Du kan fortsatt endre én enkelt kunde etterpå.
+
+## Angi for én kunde
+
+<Steps>
+
+1. Åpne kunden og gå til fanen **Kundehelse**.
+2. Ved siden av metrikken klikker du **Administrer**.
+3. Velg **Automatisk** eller **Manuell**.
+4. Klikk **Lagre**.
+
+</Steps>
+
+Hvis **Automatisk** er grået ut, har metrikken ingenting å beregne fra ennå. Popup-vinduet forteller deg hva du må sette opp først.
+
+## Periode for kundestøttesaker
+
+Automatisk Kundestøttesaker teller åpne saker et bestemt antall dager bakover. Standard er 30 dager.
+
+<Steps>
+
+1. På kortet **Kundestøttesaker** i **Kilder for måltall** klikker du **Endre**.
+2. Velg **30 dager**, **60 dager** eller **90 dager**.
+3. Klikk **Lagre**.
+
+</Steps>
+
+Når du lagrer, telles Kundestøttesaker på nytt, og helsescoren beregnes på nytt for alle kunder som står på Automatisk.
+
+<Aside type="note">
+Knappene i **Kilder for måltall** er for organisasjonsadministratorer med redigeringstillatelse. **Administrer** på en kunde krever redigeringstillatelse.
+</Aside>

@@ -1,0 +1,66 @@
+---
+title: Feltkobling
+description: Velg hvilket CRM-felt som fyller hvilket CustomerCatalyst-felt, om CRM-et kan overskrive det, og hvordan verdier fra CRM-et oversettes.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Feltkoblingen bestemmer hvilket CRM-felt som fyller hvilket CustomerCatalyst-felt når en post synkroniseres. Hver datatype starter med et sett standardkoblinger, så synkroniseringen virker uten oppsett. Endre dem bare der CRM-et ditt bruker egne felt.
+
+Koblingene settes per datatype, på siden for HubSpot eller Pipedrive under **Integrasjoner**. Bare organisasjonsadministratorer kan endre dem.
+
+## Se koblingene for en datatype
+
+Hver datatype har en rad som *Sync companies from Hubspot as customers in CustomerCatalyst*. Klikk **Administrer** på raden for å åpne **Konfigurer** for den typen. **Koblede felt** viser hvert CustomerCatalyst-felt, CRM-feltet det leser fra og oppdateringsstrategien. Standardkoblinger er merket **Standard**.
+
+## Legg til en feltkobling
+
+<Steps>
+
+1. Klikk **Administrer** på raden for datatypen.
+2. Under **Legg til feltkobling** velger du CustomerCatalyst-feltet i **Velg CC-felt**.
+3. Skriv navnet på CRM-feltet i egenskapsfeltet. For HubSpot bruker du det interne navnet på egenskapen. For Pipedrive kan du bruke navnet på et egendefinert felt.
+4. Velg **Oppdateringsstrategi** (se under).
+5. Klikk **Legg til kobling**.
+
+</Steps>
+
+Hvis det du valgte allerede brukes i en annen kobling, ser du *Denne verdien er brukt i andre koblinger*.
+
+## Oppdateringsstrategi
+
+| Strategi | Ved hver synkronisering |
+|---|---|
+| **Overskriv** | Verdien fra CRM-et erstatter verdien i CustomerCatalyst. |
+| **Hopp over** | CRM-et fyller feltet bare så lenge det er tomt i CustomerCatalyst. Når feltet har en verdi, beholdes endringer som er gjort i CustomerCatalyst. |
+
+En tom verdi i CRM-et tømmer aldri et felt i CustomerCatalyst.
+
+<Aside>
+Med **Overskriv** varer en endring du gjør i CustomerCatalyst, bare til posten endres i CRM-et neste gang. Bruk **Hopp over** for felt teamet ditt vedlikeholder i CustomerCatalyst.
+</Aside>
+
+## Koble CRM-verdier til CustomerCatalyst-verdier
+
+Noen CustomerCatalyst-felt tar en fast liste med verdier, for eksempel retningen på en samtale. Verdiene fra CRM-et må oversettes til disse.
+
+<Steps>
+
+1. Åpne **Verdikoblinger** for feltet under **Koblede felt**.
+2. Under **Legg til verdikobling** skriver du verdien fra CRM-et.
+3. Velg den tilsvarende **CC-verdi**.
+4. Klikk **Legg til**.
+
+</Steps>
+
+En CRM-verdi uten kobling hoppes over: feltet beholder den nåværende verdien i CustomerCatalyst.
+
+## Kundestatus
+
+Hvilke CRM-poster som blir kunder, og om de er aktive eller frafalt, settes separat under **Kundestatus**. Se [HubSpot](/nb/integrations/hubspot/#velg-hvilke-firmaer-som-blir-kunder) eller [Pipedrive](/nb/integrations/pipedrive/#velg-hvilke-organisasjoner-som-blir-kunder).
+
+## Når endringene trer i kraft
+
+Koblingene gjelder fra neste synkronisering. En synkronisering leser bare poster som er endret i CRM-et siden forrige gang, så poster som ikke er endret, beholder de gamle verdiene til de blir endret.

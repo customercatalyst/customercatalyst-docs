@@ -1,0 +1,84 @@
+---
+title: Mål produktbruk
+description: Send brukshendelser fra produktet ditt, så CustomerCatalyst kan gi score for hvordan hver kunde bruker det.
+sidebar:
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Sporingsskriptet sender hendelser fra produktet ditt, for eksempel en innlogging eller en opprettet faktura, til CustomerCatalyst. Hver natt summeres de per kunde og gir grunnlag for kundens score for produktbruk. Se [Slik fungerer scorene](/nb/health-scores/how-scores-work/).
+
+Du trenger noen som kan redigere nettsidene i produktet ditt. Hele referansen finner du i [Tracking SDK](/nb/developers/tracking-sdk/).
+
+## Før du starter
+
+- **En offentlig nøkkel som kan brukes til Usage tracking**, med nettstedet til produktet ditt på listen over tillatte nettsteder. Hendelser fra andre nettsteder avvises. Se [API-nøkler](/nb/settings/api-keys/).
+- **Metrikker for produktbruk.** Under **Innstillinger › Firmametrikker › Produktbruk** legger du til en metrikk for hver ting du vil telle, med kilden **Sporet**. Hver metrikk har en **Slug**, for eksempel `invoice_created`. Den slugen er hendelsesnavnet produktet ditt sender.
+- **Kundenes CustomerCatalyst-ID-er.** Produktet ditt må vite hvilken CustomerCatalyst-kunde den innloggede brukeren hører til.
+
+## Sett det opp
+
+<Steps>
+
+1. Legg skriptet i `<head>` på sidene i produktet ditt, med nøkkelen din:
+
+   ```html
+   <script src="https://cdn.customercatalyst.io/customercatalyst.js" api-key="pk_…"></script>
+   ```
+
+   Attributtet er `api-key`, ikke `data-api-key`.
+
+2. Når du vet hvem som er logget inn, forteller du skriptet hvilken kunde de hører til:
+
+   ```js
+   customercatalyst.identify({ customerId: '1755330002129x611465252565155800' });
+   ```
+
+3. Send en hendelse hver gang noe du måler, skjer. Bruk slugen til metrikken som hendelsesnavn:
+
+   ```js
+   customercatalyst.track('login');
+   customercatalyst.track('invoice_created', 1500);
+   ```
+
+   Det andre argumentet er antallet som skal telles. Uten det teller hendelsen som 1.
+
+</Steps>
+
+## Bruk riktig kunde-ID
+
+`customerId` må være kundens ID **i CustomerCatalyst**, ikke din egen konto-ID, en e-postadresse eller en ID fra CRM-et. Hendelser som sendes med en annen ID, lagres, men ingen kunde får score fra dem.
+
+For å finne ID-ene eksporterer du kundene dine under **Innstillinger › Dataeksport**.
+
+## Slik blir hendelser til en score
+
+For hver metrikk med kilden Sporet summerer CustomerCatalyst antallene i hendelsene der navnet er lik slugen til metrikken, for hver kunde, over metrikkens periode. Deretter plasseres summen mellom metrikkens minimum og maksimum. Dette skjer hver natt, så nye hendelser vises i scorene dagen etter.
+
+Ett `track()`-kall er én hendelse. Hvis du allerede vet et antall, sender du det én gang:
+
+```js
+customercatalyst.track('invoices_created', 50); // one event that counts 50
+```
+
+## Sjekk at det virker
+
+Legg til `debug` i script-taggen og åpne konsollen i nettleseren:
+
+```html
+<script src="https://cdn.customercatalyst.io/customercatalyst.js" api-key="pk_…" debug></script>
+```
+
+Konsollen viser hver hendelse som legges i kø og sendes, og hva serveren godtok.
+
+<Aside type="caution" title="Kommer ingenting fram?">
+- **Nettstedet står ikke på listen til nøkkelen.** Nøkkelen avvises, og skriptet slutter å sende. Legg til nettstedet under [API-nøkler](/nb/settings/api-keys/). Det vises også der under *Seen on sites not on the list*.
+- **Nøkkelen er feil, trukket tilbake eller kan ikke brukes til Usage tracking.** Skriptet slutter å sende med den nøkkelen. Rett nøkkelen og last inn siden på nytt.
+- **Hendelsesnavnet stemmer ikke nøyaktig med en slug.** Hendelsen lagres, men teller ikke med i noen metrikk.
+- **`identify()` ble ikke kalt først.** `track()` gir en feil til det er gjort.
+</Aside>
+
+## Personvern
+
+Ikke legg personopplysninger som navn eller e-postadresser i hendelsesnavn eller metadata.

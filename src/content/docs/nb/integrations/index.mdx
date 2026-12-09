@@ -1,0 +1,40 @@
+---
+title: Integrasjoner
+description: Koble til CRM-et ditt, send produktbruk, og la KI-klienter jobbe med CustomerCatalyst-dataene dine.
+sidebar:
+  order: 0
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+CustomerCatalyst henter data fra tre steder:
+
+- **CRM-et ditt.** Firmaer, kontakter, samtaler, møter, oppgaver, notater, avtaler og (fra HubSpot) saker synkroniseres inn hver natt, og hver gang du trykker **Synkroniser nå**.
+- **Produktet ditt.** Et lite skript på nettstedet ditt sender brukshendelser. De gir grunnlag for hver kundes score for produktbruk.
+- **Teamet ditt.** Alt dere legger inn i selve CustomerCatalyst.
+
+Du kan også koble til en KI-klient som Claude, slik at den kan lese kundedataene dine og, hvis du tillater det, opprette og oppdatere poster.
+
+Åpne **Integrasjoner** i sidemenyen for å finne alle sammen. Det må en organisasjonsadministrator til for å koble til et CRM.
+
+## Koble til et CRM
+
+<CardGrid>
+	<LinkCard title="HubSpot" description="Tilkobling, tillatelser, hva som synkroniseres, ny tilkobling." href="/nb/integrations/hubspot/" />
+	<LinkCard title="Pipedrive" description="Tilkobling, tillatelser, hva som synkroniseres, ny tilkobling." href="/nb/integrations/pipedrive/" />
+	<LinkCard title="Feltkobling" description="Velg hvilket CRM-felt som fyller hvilket CustomerCatalyst-felt." href="/nb/integrations/field-mapping/" />
+	<LinkCard title="Synkronisering" description="Synkronisering hver natt, Synkroniser nå, og hva en synkronisering endrer." href="/nb/integrations/syncing/" />
+</CardGrid>
+
+## Send produktbruk
+
+<CardGrid>
+	<LinkCard title="Mål produktbruk" description="Legg til sporingsskriptet og send hendelser fra produktet ditt." href="/nb/integrations/tracking-sdk/" />
+	<LinkCard title="Metrics API" description="Send metrikkverdier fra serveren din i stedet." href="/nb/developers/metrics-api/" />
+</CardGrid>
+
+## Koble til en KI-klient
+
+<CardGrid>
+	<LinkCard title="Claude og andre KI-klienter" description="Koble til via MCP-serveren, velg hva den kan se, og trekk tilbake tilgangen." href="/nb/integrations/claude-and-mcp/" />
+</CardGrid>

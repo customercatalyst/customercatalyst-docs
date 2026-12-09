@@ -1,0 +1,54 @@
+---
+title: Kontakter
+description: Finn, legg til, rediger og fjern personene hos kundene dine.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Kontakter er personene hos en kunde. Hver kontakt hører til én kunde. Kontakter fra CRM-systemet kommer inn med synkroniseringen.
+
+## Hvor du finner kontakter
+
+- På kundens **Oversikt**-fane, i boksen **Kontakter**.
+- På kundens **Kontakter**-fane, som en fullstendig tabell.
+- Via det globale søket i topplinjen.
+
+## Kontakttabellen
+
+Fanen **Kontakter** viser **Kontaktnavn**, **Tittel**, **Kunde**, **Rolle**, **E-post**, **Telefon**, **Siste NPS** og **Sist oppdatert** for hver kontakt. **Siste NPS** er kontaktens siste score i en undersøkelse (0–10), eller **–** hvis kontakten ikke har svart på en undersøkelse; se [Undersøkelser](/nb/surveys/results/). Etiketten **Portalbruker** markerer kontakter som kan logge inn i kundeportalen din.
+
+- **Søk i kontakter** finner en kontakt etter navn eller e-post.
+- Sorteringsikonet sorterer listen etter **Navn**, **Sist oppdatert (eldste)** eller **Sist oppdatert (nyeste)**.
+- **Filtrer** åpner panelet **Filtre**. Filtrer på **Tagger** og **Rolle**, og klikk **Bruk**. **Tøm** fjerner filtrene.
+
+## Legg til en kontakt
+
+<Steps>
+
+1. På kundens **Kontakter**-fane klikker du **Legg til kontakt**. På **Oversikt**-fanen klikker du **Legg til** i boksen **Kontakter**.
+2. Fyll ut **Fornavn**, **Etternavn**, **Tittel**, **E-post**, **Telefon** og **Rolle**.
+3. Legg eventuelt til **Tagger**.
+4. Klikk **Legg til kontakt**.
+
+</Steps>
+
+Rollene er **Beslutningstaker**, **Bruker** og **Administrator**. Kontakttaggene er **Primærkontakt** og **Champion**.
+
+## Rediger eller fjern en kontakt
+
+Åpne **⋯**-menyen på en kontakt:
+
+- **Rediger** åpner kontaktskjemaet. Klikk **Lagre endringer** når du er ferdig.
+- **Slett** fjerner kontakten etter at du har bekreftet med **Fjern**. En fjernet kontakt arkiveres og vises ikke lenger i lister eller søk.
+
+## Inviter en kontakt til kundeportalen
+
+Du kan invitere en kontakt til å samarbeide med deg om en delt playbook. Åpne **⋯**-menyen på kontakten og velg **Inviter til portalen**. For å ta bort tilgangen igjen velger du **Fjern tilgang**.
+
+Se [Playbooks](/nb/projects/playbooks/).
+
+<Aside type="note">
+Bare brukere med slettetillatelse ser **Slett**.
+</Aside>

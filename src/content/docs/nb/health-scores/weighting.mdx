@@ -1,0 +1,40 @@
+---
+title: Vekting
+description: Angi hvor mye hver av de fem metrikkene teller i helsescoren.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Vektene bestemmer hvor mye hver metrikk teller i helsescoren. De gjelder for alle kundene dine.
+
+## Endre vektene
+
+<Steps>
+
+1. Åpne **Innstillinger › Helsescore**.
+2. Under **Vekting av helsescore** skriver du inn en prosent for hver metrikk: **Produktbruk (%)**, **Engasjement (%)**, **CSM-puls (%)**, **NPS (%)** og **Kundestøttesaker (%)**.
+3. Klikk **Lagre endringer**.
+
+</Steps>
+
+Hver vekt er et heltall fra 0 til 100. De fem vektene må bli nøyaktig 100 til sammen. Hvis ikke, ser du *Summen av vektingene må være 100 %*, og ingenting lagres.
+
+For å holde en metrikk utenfor scoren setter du vekten til 0.
+
+<Aside type="caution">
+Nye vekter beregner ikke eksisterende scorer på nytt med en gang. Hver kundes score bruker dem neste gang en av de fem metrikkverdiene endres. En kunde med uendrede verdier beholder den gamle scoren til da.
+</Aside>
+
+## Hvor du ser vektene
+
+På kundens **Kundehelse**-fane viser hver metrikk vekten sin ved siden av verdien.
+
+## Vekter inne i en metrikk
+
+Produktbruk og Engasjement har også egne vekter: én per metrikk du definerer under **Innstillinger › Firmamålinger**. De bestemmer hvordan scoren for produktbruk og engasjement bygges opp. Se [Metrikker for produktbruk og engasjement](/nb/health-scores/metrics/).
+
+<Aside type="note">
+**Innstillinger › Helsescore** er tilgjengelig for organisasjonsadministratorer med redigeringstillatelse.
+</Aside>

@@ -1,0 +1,81 @@
+---
+title: Del en playbook
+description: Inviter kundekontakter til en playbook, velg hva de ser, forhåndsvis visningen deres, og slutt å dele.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Del en playbook med en kontakt
+
+<Steps>
+
+1. Åpne playbooken og gå til fanen **Team**.
+2. Klikk **Legg til medlem** og velg **Kundekontakt**.
+3. Velg kontakten under **Velg kundekontakt** og klikk **Legg til**.
+4. Hvis kontakten ikke har en portalkonto ennå, eller det er første gang du deler playbooken, åpnes vinduet **Del med kunden din**:
+   - Kontakter under **Ny portalkonto** får en invitasjon til å lage et passord.
+   - Under **Synlige oppgaver** huker du av oppgavene kunden din får se, eller **Velg alle**. Oppgaver som er tildelt en kundekontakt, er alltid synlige. Denne delen vises bare første gang du deler.
+5. Klikk **Del playbook**.
+
+</Steps>
+
+Dette får kontakten:
+
+- **Ingen portalkonto ennå**: en e-post for å lage et passord. Etter det logger de inn i portalen sin.
+- **Har allerede en portalkonto**: varselet **Invited to playbook**, og playbooken dukker opp i portalen deres.
+
+Hvis playbooken allerede er delt og kontakten allerede har en konto, hoppes steg 4 over: kontakten legges til med en gang.
+
+<Aside type="caution">
+Du kan ikke invitere noen med en e-postadresse som tilhører en bruker i en CustomerCatalyst-organisasjon (*«Denne e-postadressen tilhører en intern konto»*). CustomerCatalyst sjekker også at e-postadressen kan ta imot e-post. Hvis ikke, ser du *«Sjekk kontaktens e-postadresse»*. Rett adressen på kontakten og prøv igjen.
+</Aside>
+
+## Når playbooken er delt
+
+Et banner på playbooken viser **Delt med kunden din**: *«Kundekontakter i Team-fanen kan se synlige oppgaver, meldinger og filer.»* Det har to knapper: **Forhåndsvis kundevisning** og **Slutt å dele**.
+
+Kundekontakter vises i fanen **Team** ved siden av kollegaene dine.
+
+## Velg hva kunden din ser
+
+Alt er skjult fra start. Du åpner opp én ting om gangen. Elementer kunden din kan se, har merket **Delt**.
+
+| Hva | Slik gjør du det synlig |
+|---|---|
+| **Oppgaver** | Slå på **Synlig for kunden** i oppgaveskjemaet (vis oppgaven i kundeportalen), eller bruk **Vis for kunden** / **Skjul for kunden** i oppgavens meny. En oppgave som er tildelt en kundekontakt, er alltid synlig. En playbook-mal kan merke oppgaver som synlige på forhånd. Se [Playbook-maler](/nb/projects/playbook-templates/). |
+| **Meldinger** | I fanen **Diskusjoner** er **Synlig for kunden** på som standard når playbooken er delt. Slå det av for å skrive et internt notat som bare teamet ditt ser. Interne notater er merket **Bare teamet ditt** og uthevet. |
+| **Filer** | Når du laster opp i fanen **Filer**, slår du på **Synlig for kunden** (*«Kunden din kan se og laste ned denne filen i portalen sin.»*), eller bruker **Vis for kunden** / **Skjul for kunden** i filens meny. |
+
+Meldinger som ble skrevet før playbooken ble delt, forblir interne.
+
+## Forhåndsvis det kunden din ser
+
+Klikk **Forhåndsvis kundevisning** i banneret. Du ser playbooken slik kunden din ser den, uten å kunne endre noe. Klikk **Avslutt forhåndsvisning** for å gå tilbake.
+
+## Fjern en kontakt
+
+I fanen **Team** klikker du på fjern-ikonet ved siden av kontakten og bekrefter med **Fjern**. *«De mister tilgangen til denne playbooken med en gang. Alt de har lagt til, blir værende.»*
+
+## Slutt å dele
+
+Klikk **Slutt å dele** i banneret og bekreft. *«Kundekontakter mister tilgangen med en gang. Oppgaver, meldinger og filer blir værende i playbooken, og du kan dele den igjen når som helst.»*
+
+Når du sletter en playbook, mister kunden din også tilgangen til den.
+
+## Inviter en kontakt uten en playbook
+
+Du kan gi en kontakt en portalkonto før du deler noe:
+
+<Steps>
+
+1. Åpne fanen **Kontakter** på kundens side.
+2. Åpne kontaktens meny og klikk **Inviter til portalen**. Valget vises for kontakter som har e-postadresse og ikke har portalkonto.
+3. Klikk **Send invitasjon**.
+
+</Steps>
+
+Kontakten får en e-post for å lage et passord. Tilgang til prosjekter gis separat, fra fanen Team i en playbook. Kontakter med konto er merket **Portalbruker** i kontaktlisten.
+
+For å fjerne en kontakts tilgang til alle delte playbooks på én gang bruker du **Fjern tilgang** i kontaktens meny. Kontoen blir værende, og du kan invitere kontakten igjen når som helst.

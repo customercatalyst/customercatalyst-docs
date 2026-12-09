@@ -1,0 +1,57 @@
+---
+title: Tagger på kunder
+description: Legg til og fjern tagger på en kunde, og filtrer kundelisten etter tagg.
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tagger er dine egne etiketter for å gruppere kunder, for eksempel etter region, segment eller prosjekt. Organisasjonen din har én felles liste med tagger, hver med et navn og en farge.
+
+Tagger hører til CustomerCatalyst. De kommer ikke fra CRM-systemet og sendes ikke dit.
+
+## Legg til en tagg på en kunde
+
+<Steps>
+
+1. Åpne kunden.
+2. I boksen **TAGGER** øverst på siden klikker du **Legg til tagg**.
+3. Under **TILDEL TAGGER** finner du taggen med **Søk i tagger** og klikker på den.
+
+</Steps>
+
+Du kan også åpne **⋯**-menyen på en kunde og velge **Tagger**.
+
+## Opprett en ny tagg med en gang
+
+Hvis taggen ikke finnes ennå:
+
+<Steps>
+
+1. Velg **Opprett ny tagg** i taggmenyen.
+2. Skriv et navn, for eksempel *Nordisk bank*, og velg en farge.
+3. Klikk **Opprett tagg**.
+
+</Steps>
+
+Den nye taggen legges til i organisasjonens liste og på denne kunden.
+
+## Fjern en tagg fra en kunde
+
+Klikk på taggen igjen i taggmenyen, eller klikk på fjern-ikonet på taggen. Dette tar bare taggen bort fra denne kunden. Selve taggen blir værende i listen.
+
+## Finn kunder etter tagg
+
+- Kundelisten viser opptil 3 tagger per kunde. Flere tagger vises som «+N».
+- I kundelisten åpner du **Filtre**, velger en **Tagg** og klikker **Bruk**.
+
+Se [Kundelisten](/nb/customers/customer-list/).
+
+## Gi nytt navn til, endre farge på eller slett tagger
+
+Selve tagglisten administrerer du under **Innstillinger › Tagger**. Sletter du en tagg der, fjernes den fra alle kunder. Se [Tagger](/nb/settings/tags/).
+
+<Aside type="note">
+Du trenger redigeringstillatelse for å legge til, fjerne eller opprette tagger.
+</Aside>

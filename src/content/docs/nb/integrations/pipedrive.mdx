@@ -1,0 +1,83 @@
+---
+title: Pipedrive
+description: Koble til Pipedrive, velg hvilke organisasjoner som blir kunder, og hold tillatelsene for tilkoblingen oppdatert.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Koble til Pipedrive én gang, så henter CustomerCatalyst inn organisasjonene, personene og aktiviteten deres hver natt og hver gang du trykker **Synkroniser nå**.
+
+## Koble til
+
+Du må være organisasjonsadministrator i CustomerCatalyst og ha lov til å installere apper i Pipedrive-selskapet ditt.
+
+<Steps>
+
+1. Åpne **Integrasjoner** i sidemenyen og velg **Pipedrive**.
+2. Klikk **Koble til Pipedrive**.
+3. Logg inn i Pipedrive, velg selskapet du vil koble til, og gi tilgang.
+4. Pipedrive sender deg tilbake til Integrasjoner. Nå står det **Importer kunder og synkroniser** på knappen.
+5. Sjekk [hvilke organisasjoner som blir kunder](#velg-hvilke-organisasjoner-som-blir-kunder) og hvilke [datatyper](#hva-som-synkroniseres) som er slått på, og klikk deretter **Importer kunder og synkroniser** for den første fullstendige importen.
+
+</Steps>
+
+Etter den første importen synkroniserer Pipedrive av seg selv hver natt. Se [Synkronisering](/nb/integrations/syncing/).
+
+## Velg hvilke organisasjoner som blir kunder
+
+Under **Kundestatus** bestemmer du hvilke Pipedrive-organisasjoner som blir kunder, og om hver av dem er aktiv eller frafalt. Dette kjøres ved hver synkronisering.
+
+- **Standard**: organisasjoner med en vunnet avtale blir aktive kunder. Organisasjoner uten en vunnet avtale importeres ikke.
+- **Egendefinert**: velg et felt på Pipedrive-organisasjonen, og koble verdiene til en CustomerCatalyst-status under **Koblinger for statusverdier**. Legg til minst én verdikobling.
+
+## Hva som synkroniseres
+
+Hver datatype har sin egen bryter for **Synkroniser**. Organisasjonsadministratorer slår dem av eller på.
+
+| I CustomerCatalyst | Fra Pipedrive |
+|---|---|
+| Kunder | Organizations |
+| Kontakter | People |
+| Samtaler | Aktiviteter av typen call |
+| Møter | Aktiviteter av typen meeting |
+| Oppgaver | Aktiviteter av typen task |
+| Notater | Notes |
+| Muligheter | Deals |
+
+Saker synkroniseres ikke fra Pipedrive.
+
+Ansvarlige kobles til teamet ditt via e-post: en Pipedrive-bruker med en e-postadresse som tilhører en CustomerCatalyst-bruker, blir ansvarlig her. Eiere uten en tilsvarende bruker blir stående tomme, og ingen brukere opprettes.
+
+Egendefinerte felt i Pipedrive kan kobles på navnet. Se [Feltkobling](/nb/integrations/field-mapping/).
+
+## Tillatelser
+
+CustomerCatalyst-appen ber Pipedrive om:
+
+- `base`
+- `contacts:read`: kunder og kontakter
+- `activities:read`: samtaler, møter og oppgaver
+- `deals:read`: muligheter
+- `deal-fields:full`, `contact-fields:full`, `project-fields:full`
+
+Full tilgang til kontakter, aktiviteter eller avtaler regnes som lesetilgang.
+
+## Manglende tillatelser og ny tilkobling
+
+Når CustomerCatalyst trenger en tillatelse tilkoblingen ikke har ennå, ser organisasjonsadministratorer:
+
+> Pipedrive trenger nye tillatelser. Koble til på nytt for å fortsette synkroniseringen.
+
+Klikk **Koble til på nytt**, logg inn i **samme** Pipedrive-selskap og gi tilgang. Tilkoblingen, innstillingene og koblingene dine blir som de er.
+
+Fram til du kobler til på nytt, viser en datatype som trenger den manglende tillatelsen *Mangler tillatelse* etterfulgt av navnet på tillatelsen, og du kan ikke slå den på. Typer som allerede er på, kan fortsatt slås av.
+
+<Aside type="caution">
+Kobler du til på nytt med et **annet** Pipedrive-selskap, endres ingenting: den eksisterende tilkoblingen er fortsatt knyttet til det første selskapet, og ingen melding vises. For å bytte til et annet selskap kobler du først fra og deretter til på nytt.
+</Aside>
+
+## Koble fra
+
+Organisasjonsadministratorer kan klikke **Koble fra** på Pipedrive-siden og bekrefte. Dette fjerner tilkoblingen og stopper synkroniseringen. Poster som allerede er synkronisert, blir værende i CustomerCatalyst.

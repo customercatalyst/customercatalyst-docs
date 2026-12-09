@@ -1,0 +1,105 @@
+---
+title: Playbooks
+description: Bruk en playbook-mal på en kunde, jobb deg gjennom faser og oppgaver, og administrer ansvarlig og team.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+En playbook er en [playbook-mal](/nb/projects/playbook-templates/) brukt på én kunde: en fast rekke faser, hver med egne oppgaver. Bruk den til arbeid som gjentar seg, for eksempel onboarding eller oppkjøringen til en fornyelse.
+
+## Bruk en playbook på en kunde
+
+<Steps>
+
+1. Gå til **Prosjekter › Playbooks** (eller fanen **Playbooks** på kundesiden) og klikk **Legg til playbook**.
+2. Under **Kunde** velger du kunden. På kundesiden er dette allerede fylt ut.
+3. Under **Velg en playbook** velger du malen.
+4. Klikk **Bruk playbook**, og klikk igjen på **Bruke denne playbooken?** for å bekrefte.
+
+</Steps>
+
+Playbooken starter med en gang:
+
+- Du blir **Ansvarlig** (ansvarlig CSM).
+- Den første fasen begynner, og oppgavene i den opprettes og tildeles deg.
+- Playbookens frist er startdatoen pluss de estimerte dagene for alle fasene.
+
+Passer ingen mal? **Legg til ny playbook** i det samme vinduet åpner malbyggeren.
+
+## Playbook-siden
+
+Klikk på en playbook i listen for å åpne den. Øverst ser du navnet, kunden og en status: **Pågår**, **Forfalt** eller **Fullført**. Under det:
+
+- **Beskrivelse**, fra malen.
+- **Ansvarlig**, med **Bytt** for å gi playbooken til noen andre.
+- **Delt med**: de andre medlemmene i playbookens team.
+- **Tatt i bruk**.
+- Tellere for **Åpne oppgaver**, **Fullførte oppgaver** og **Forfalte oppgaver**.
+
+Fanene:
+
+| Fane | Hva den er til |
+|---|---|
+| **Oppgaver** | Oppgavene i en fase. Bruk **Forrige fase** og **Neste fase** for å bytte mellom faser. Hver fase viser **Fremdrift i fasen**, dager **I fasen** og dager **Til frist**. |
+| **Tidslinje** | Alle faser og oppgaver på en tidslinje, som **Liste** eller **Gantt**-diagram. |
+| **Diskusjoner** | Meldinger for playbook-teamet. Skriv `@` for å nevne noen; de får et varsel. |
+| **Team** | Hvem som jobber med playbooken. Se [Team](#team) nedenfor. |
+| **Filer** | Filer som er lagt ved playbooken. **Last opp fil** legger til en fil. |
+
+## Jobb deg gjennom oppgavene
+
+- Huk av i avmerkingsboksen på en oppgave for å fullføre den. Du blir bedt om et kort avslutningsnotat; klikk **Ingen kommentar** for å hoppe over. Huk av igjen for å åpne oppgaven på nytt.
+- **Legg til oppgave** legger til en ekstra oppgave i fasen du ser på.
+- Menyen på hver oppgave har **Administrer** (åpne og rediger den), **Merk som fullført** og **Slett**.
+
+Oppgaver i en playbook tildeles playbookens ansvarlige og får prioriteten **Middels**. Du kan tildele dem på nytt. For datoer, påminnelser og redigering, se [Oppgaver](/nb/projects/tasks/).
+
+## Fullfør en fase
+
+<Steps>
+
+1. På fanen **Oppgaver** går du til gjeldende fase.
+2. Klikk **Fullfør fase**.
+3. Bekreft med **Fullfør**. **Alle oppgavene i fasen merkes som fullført**, også de som fortsatt er åpne.
+
+</Steps>
+
+Neste fase starter med en gang, og oppgavene i den opprettes. På den siste fasen heter knappen **Fullfør playbook**: når du fullfører den, merkes hele playbooken som fullført.
+
+<Aside type="tip">
+Hvis malen angir en oppfølgende playbook (*«Når denne playbooken er ferdig, start automatisk denne playbooken»*), brukes den playbooken på den samme kunden så snart du fullfører den siste fasen.
+</Aside>
+
+## Bytt ansvarlig
+
+Klikk **Bytt** ved siden av **Ansvarlig**, velg en person under **Søk etter teammedlem**, og klikk **Bytt**. Playbooken flyttes til listene til den nye ansvarlige. Du kan ikke bytte ansvarlig på en fullført playbook.
+
+## Team
+
+Fanen **Team** viser alle på playbooken. For å legge til noen klikker du **Legg til medlem**, velger **Teammedlem** (en kollega) eller **Kundekontakt** (en person hos kunden), velger personen og klikker **Legg til**. Fjern noen med fjern-ikonet ved siden av navnet.
+
+- Kolleger i teamet vises under **Delt med** og får varsler for playbooken, for eksempel **Ny melding i playbook**.
+- Tildeler du en oppgave i playbooken til en kollega som ikke er i teamet, legges kollegaen til i teamet.
+- Legger du til en kundekontakt, deles playbooken med kunden din. Se [Del en playbook](/nb/customer-portal/share-a-playbook/).
+
+Lesebrukere kan ikke legges til i et team.
+
+## Fest, fjern
+
+Menyen ved siden av en playbook i listen har:
+
+- **Administrer**: åpner playbooken.
+- **Fest for kunde** / **Løsne**: fester denne playbooken på kunden. Når en festet playbook fullføres, løsnes den.
+- **Slett**: *«Dette fjerner alle tilhørende faser og oppgaver.»* Hvis playbooken var delt, mister kunden din tilgangen først.
+
+## Varsler
+
+Playbooks sender disse varslene (hvert av dem kan slås av eller på i [Varslingsinnstillinger](/nb/settings/notifications/)):
+
+- **Fasen i en playbook nærmer seg fristen**: til den ansvarlige, én dag før fristen for en fase.
+- **Fase i playbook fullført**: til den ansvarlige.
+- **Nevnt i playbook**: når noen nevner deg i Diskusjoner.
+- **Ny melding i playbook**: til playbookens team, unntatt personen som skrev den.
+- **Oppgave tildelt** og **Oppgavefristen nærmer seg**: se [Oppgaver](/nb/projects/tasks/).

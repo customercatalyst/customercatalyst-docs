@@ -1,0 +1,120 @@
+---
+title: Metrikker for produktbruk og engasjement
+description: Definer metrikkene bak scoren for produktbruk og engasjement, og vis dem som diagrammer på kundesidene.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+De automatiske verdiene for **Produktbruk** og **Engasjement** kommer fra metrikker du definerer. Åpne **Innstillinger › Firmamålinger**. Du ser tre kort: **Produktbruk**, **Engasjement** og **Metrikkdiagrammer**.
+
+## Legg til en metrikk
+
+<Tabs>
+<TabItem label="Produktbruk">
+
+<Steps>
+
+1. Åpne kortet **Produktbruk** og klikk **Legg til**.
+2. Velg **Innebygd** og velg en metrikk under **Velg metrikk**, eller velg **Egendefinert** og skriv inn et **Metrikknavn**.
+3. Velg en periode under **Velg periode**: **30 dager**, **60 dager** eller **90 dager**.
+4. Velg en kilde under **Velg kilde**:
+   - **Sporet**: hendelser som sendes av CustomerCatalysts Tracking SDK.
+   - **Manuell**: verdier du laster opp med CSV eller via CustomerCatalyst-API-et.
+5. Under **Administrer terskler** angir du **Min** og **Maks**.
+6. Klikk **Opprett metrikk**.
+
+</Steps>
+
+De innebygde metrikkene for produktbruk er **Antall innlogginger**, **Funksjonsbruk**, **Fullførte oppgaver**, **Tid brukt i produktet** og **Antall aktive brukere**.
+
+</TabItem>
+<TabItem label="Engasjement">
+
+<Steps>
+
+1. Åpne kortet **Engasjement** og klikk **Legg til**.
+2. Velg en metrikk under **Velg metrikk**.
+3. Velg en periode under **Velg periode**: **30 dager**, **60 dager** eller **90 dager**.
+4. Velg en kilde under **Velg kilde**:
+   - **Engasjement auto**: telles hver natt fra postene dine i CustomerCatalyst, for eksempel samtaler og møter.
+   - **Manuell**: verdier du laster opp med CSV eller via CustomerCatalyst-API-et.
+5. Under **Administrer terskler** angir du **Min** og **Maks**.
+6. Klikk **Opprett metrikk**.
+
+</Steps>
+
+De innebygde metrikkene for engasjement omfatter blant annet **Antall loggede samtaler**, **Antall fullførte oppgaver**, **Antall kundemøter**, **Fullførte faser i playbooks knyttet til en kunde** og **Innsjekkinger logget i kundens aktive suksessplan**.
+
+</TabItem>
+</Tabs>
+
+<Aside type="note">
+Når du lagrer den første metrikken for Produktbruk eller Engasjement, bytter den helsemetrikken til **Automatisk** for alle kundene dine. Du kan endre dette etterpå. Se [Kilder for metrikker](/nb/health-scores/metric-sources/).
+</Aside>
+
+## Slug
+
+Hver metrikk har en **Slug**, som fylles ut for deg. Det er navnet innkommende data må bruke for å telle med i denne metrikken: hendelser fra Tracking SDK, dataimporter og opplastinger via API. For en egendefinert metrikk er det navnet med små bokstaver og understrek i stedet for mellomrom.
+
+To metrikker kan ikke ha samme slug.
+
+## Slik regnes scoren ut
+
+Hver natt, for hver kunde og hver metrikk:
+
+<Steps>
+
+1. CustomerCatalyst legger sammen metrikkens verdier i perioden. For en sporet metrikk er det summen av de tilhørende hendelsene de siste 30, 60 eller 90 dagene.
+2. Summen plasseres mellom **Min** og **Maks**. På minimum eller lavere gir metrikken ingen poeng. På maksimum eller høyere gir den full uttelling.
+3. Resultatet ganges med metrikkens vekt.
+
+</Steps>
+
+De vektede resultatene blir til sammen en score fra 0 til 10. Det er kundens score for produktbruk eller engasjement. Kunder som står på Automatisk, får den som verdi for Produktbruk eller Engasjement.
+
+## Vekter mellom metrikker
+
+Hver metrikk i listen viser vekten sin, for eksempel *Vektet 50 %*. Alle metrikker av samme type blir til sammen 100 %.
+
+Når du legger til eller fjerner en metrikk, fordeler CustomerCatalyst vektene for den typen jevnt på nytt. Etiketten **Automatisk oppdatert** markerer vekter som er endret for deg.
+
+Slik setter du dine egne vekter:
+
+<Steps>
+
+1. Klikk **Juster vekting**.
+2. Skriv inn en vekt for hver metrikk. De må bli til sammen 100 %.
+3. Klikk **Lagre vekting**.
+
+</Steps>
+
+## Rediger eller fjern en metrikk
+
+Klikk på redigeringsikonet på en metrikk for å endre den, eller på søppelbøtteikonet for å fjerne den. Når du fjerner, får du spørsmålet *Fjerne dette måltallet?*. Klikk **Fjern** for å bekrefte. Diagrammene for metrikken fjernes samtidig.
+
+## Metrikkdiagrammer på kundesidene
+
+Metrikkdiagrammer viser verdiene til en metrikk for en kunde over tid, på kundens **Oversikt**-fane.
+
+<Steps>
+
+1. Åpne kortet **Metrikkdiagrammer** og klikk **Legg til**.
+2. Velg metrikken under **Velg organisasjonsmetrikk**.
+3. Velg **Linje** eller **Stolpe** under **Velg diagramtype**.
+4. Klikk **Opprett diagram**.
+
+</Steps>
+
+På kundesiden kan hvert diagram vise dataene per dag, uke, måned eller kvartal, for en datoperiode du velger.
+
+## Send produktbruk fra produktet ditt
+
+For å fylle sporede metrikker legger du til Tracking SDK i produktet ditt og sender hendelser med et navn som samsvarer med metrikkens slug.
+
+<Aside type="caution">
+Hendelsene må ha kundens kunde-ID i CustomerCatalyst. Hendelser under en annen ID teller ikke med i kundens score.
+</Aside>
+
+Se [Tracking SDK](/nb/developers/tracking-sdk/) og [Metrics API](/nb/developers/metrics-api/).

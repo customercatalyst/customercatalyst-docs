@@ -1,0 +1,49 @@
+---
+title: Første steg
+description: Sett opp organisasjonen i riktig rekkefølge, fra CRM-tilkobling til scoring.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Dette gjør du én gang, som administrator. Det meste finner du i **Innstillinger**, nederst i sidemenyen til venstre.
+
+<Aside>
+De fleste organisasjonsinnstillingene krever rollen Organisasjonsadministrator med redigeringstillatelse. Hvis et innstillingskort er grått og du ikke kan klikke på det, spør en administrator.
+</Aside>
+
+<Steps>
+
+1. **Koble til CRM-systemet.**
+   Åpne **Integrasjoner** i sidemenyen og koble til HubSpot eller Pipedrive. Kundene, kontaktene og aktiviteten din kommer inn med den første synkroniseringen.
+   Se [HubSpot](/nb/integrations/hubspot/) eller [Pipedrive](/nb/integrations/pipedrive/).
+
+2. **Inviter teamet ditt.**
+   Åpne **Innstillinger › Team** og inviter kollegene dine. Tildel hver kunde til en CSM, slik at **Mine kunder** og arbeidsflaten viser de riktige personene.
+   Se [Team](/nb/settings/team/).
+
+3. **Sett opp scoring.**
+   Åpne **Innstillinger › Helsescore**. Angi hvor mye hver av de fem metrikkene teller, og gi navn til de tre scorenivåene.
+   Åpne deretter **Innstillinger › Firmamålinger** for å definere metrikkene for produktbruk og engasjement du vil følge.
+   Se [Slik fungerer scoren](/nb/health-scores/how-scores-work/).
+
+4. **Legg til kundetyper, produkter og tagger.**
+   Bruk **Innstillinger › Kundetyper** og **Innstillinger › Produkter** slik at du kan beskrive hver kunde. Bruk **Innstillinger › Tagger** til å opprette tagger for å gruppere kunder.
+   Se [Tagger](/nb/settings/tags/).
+
+5. **Send produktbruk (valgfritt).**
+   Hvis du vil at Produktbruk skal komme fra ditt eget produkt, legger du til sporingsskriptet.
+   Se [Tracking SDK](/nb/developers/tracking-sdk/).
+
+6. **Sett opp kundestøtte (valgfritt).**
+   Verifiser avsenderdomenet ditt, og slå deretter på kanalene du vil bruke: e-post, Messenger eller kundestøtteskjemaet.
+   Se [Kundestøtte](/nb/support/).
+
+</Steps>
+
+## Legge til kunder uten CRM
+
+Du kan også legge til kunder manuelt. Åpne **Kunder** og klikk **Legg til kunde**.
+
+Hvis kundelisten din er tom, viser Kunder-siden knappen **Last ned mal**. Fyll ut malen og send den til support@customercatalyst.io.

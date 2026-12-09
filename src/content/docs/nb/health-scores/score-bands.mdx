@@ -1,0 +1,38 @@
+---
+title: Scorenivåer
+description: Sett opp de tre scorenivåene som gir hver helsescore etikett og farge.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Scorenivåer gjør et tall om til en etikett og en farge. Organisasjonen din har tre nivåer, fra de laveste scorene til de høyeste. Hvert nivå har en farge, en etikett og et scoreintervall.
+
+## Endre nivåene
+
+<Steps>
+
+1. Åpne **Innstillinger › Helsescore**.
+2. Under **Helsescore-intervaller** angir du **Farge**, **Etikettekst**, **Minimumsverdi** og **Maksimumsverdi** for hvert nivå.
+3. Klikk **Lagre endringer**.
+
+</Steps>
+
+Intervallene kan ikke overlappe. Gjør de det, ser du *Helsescore-intervallene overlapper. Sjekk dem på nytt.*, og ingenting lagres.
+
+Når du endrer **Maksimumsverdi** for et nivå, går feltene for neste nivå tilbake til de lagrede verdiene. Sjekk neste nivå før du lagrer.
+
+Nivåene endrer ingen score. De bestemmer bare hvilken etikett og farge en score får, så en endring vises med en gang.
+
+## Hvor nivåene brukes
+
+- Helsescoren i kundelisten, på kundesiden og på kundetavlen viser etiketten og fargen til nivået.
+- **Oversikt over helsescore** i kundelisten teller de aktive kundene dine per nivå.
+- **Vekstpotensial** i sidemenyen og fanen **Vekstpotensial** viser kunder i det høyeste nivået.
+- **Kunder i risiko** i sidemenyen og fanen **Risiko for frafall** viser kunder i det laveste nivået.
+- Kundelisten og kundetavlen kan filtreres på **Scorenivå**.
+
+<Aside type="note">
+**Innstillinger › Helsescore** er tilgjengelig for organisasjonsadministratorer med redigeringstillatelse.
+</Aside>

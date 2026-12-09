@@ -1,0 +1,114 @@
+---
+title: Kundelisten
+description: Finn kunder med søk, faste faner, filtre og sortering, og legg til eller fjern kunder.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Åpne **Kunder** i sidemenyen. Øverst ser du en oversikt over helsen, og under den listen over kunder. Klikk **Tavle** øverst til høyre for å se kundene etter livssyklusfase i stedet; se [Kundetavlen](/nb/customers/customer-board/).
+
+## Oversikt over helsescore
+
+Boksen **Oversikt over helsescore** viser organisasjonen din med ett blikk:
+
+- **Totalt antall kunder (aktive)**
+- hvor mange aktive kunder som er i hvert av de tre scorenivåene
+- **Gjennomsnittlig helsescore**
+
+Se [Scorenivåer](/nb/health-scores/score-bands/).
+
+## Hva hver rad viser
+
+| Kolonne | Betydning |
+| --- | --- |
+| **Navn** | Kundens navn og logo, med opptil 3 tagger. Flere tagger vises som «+N». Etiketten **Ny** markerer kunder som er lagt til de siste 7 dagene. |
+| **Samlet helsescore** | Helsescoren og scorenivået. Klikk på den for å se hva hver metrikk bidrar med. |
+| **Helseutvikling (30 d)** | Hvordan helsescoren har endret seg de siste 30 dagene. |
+| **CSM-puls** | Teamets egen vurdering av kunden. |
+| **Total MRR** eller **Total ARR** | Kundens inntekt, i inntektstypen organisasjonen din foretrekker. |
+| **Livssyklusfase** | Onboarding, Adopsjon, Verdirealisering eller Vekst. |
+| **Fornyelsesdato** | Neste fornyelse. **Egendefinert** markerer en egendefinert fornyelse. |
+| **Sist oppdatert** | Når kundeposten sist ble endret. |
+
+Klikk på en rad for å åpne kunden. Se [Kundesiden](/nb/customers/customer-detail/).
+
+## Søk
+
+Skriv i **Søk i kunder** for å finne en kunde etter navn.
+
+## Faste faner
+
+Fanene over listen er hurtigfiltre:
+
+| Fane | Viser |
+| --- | --- |
+| **Alle kunder** | Alle kunder. |
+| **Mine kunder** | Kunder som er tildelt deg. |
+| **Onboarding** | Kundene dine i fasen Onboarding. |
+| **Risiko for frafall** | Kundene dine i det laveste scorenivået. |
+| **Vekstpotensial** | Kundene dine i det høyeste scorenivået. |
+| **Fornyelser (egendefinert)** | Kundene dine med egendefinert fornyelse. |
+
+## Filtre
+
+Klikk på traktikonet for å åpne panelet **Filtre**. Ikonet er uthevet mens et filter er aktivt.
+
+Du kan filtrere på:
+
+- **Livssyklusfase**
+- **Ansvarlig CSM**
+- **Kundetype**
+- **Tagg**
+- **Kundestatus** (Aktiv eller Tapt)
+- **Scorenivå**
+- **Helsescore**, fra en minste- til en høyesteverdi
+- **Fornyelsestype** (Automatisk fornyelse eller Egendefinert fornyelse)
+- **Fornyelsesdato fra** og **Fornyelsesdato til**
+
+Klikk **Bruk** for å filtrere listen. Klikk **Tøm** for å fjerne alle filtre.
+
+<Aside type="tip">
+Filtrene lagres i sideadressen. Kopier lenken for å dele en filtrert liste med en kollega.
+</Aside>
+
+## Sorter
+
+Klikk på sorteringsikonet og velg en rekkefølge:
+
+- **Navn**
+- **Helsescore (lav - høy)** eller **Helsescore (høy - lav)**
+- **Beløp (lav–høy)** eller **Beløp (høy–lav)**
+- **Sist oppdatert (eldste)** eller **Sist oppdatert (nyeste)**
+- **Fornyelsesdato (tidligste)** eller **Fornyelsesdato (seneste)**
+
+## Legg til en kunde
+
+<Steps>
+
+1. Klikk **Legg til kunde**.
+2. Fyll ut de obligatoriske feltene: **Kundenavn**, **Sammendrag**, **Status**, **Livssyklusfase** og **Ansvarlig CSM**.
+3. Legg eventuelt til **Logo**, **Kundetype**, **Antall lisenser**, **Hovedprodukt** og **Tilleggsprodukter**.
+4. Hvis du velger en **Fornyelsestype**, fyller du også ut **Fornyes denne datoen**. For **Automatisk fornyelse** velger du også en **Avtalelengde**.
+5. Klikk **Legg til kunde**.
+
+</Steps>
+
+Kunder fra CRM-systemet kommer inn automatisk. Du trenger ikke å legge dem til her.
+
+## Fjern en kunde
+
+<Steps>
+
+1. Åpne **⋯**-menyen på kunden.
+2. Velg **Slett**.
+3. Bekreft med **Fjern**.
+
+</Steps>
+
+En fjernet kunde arkiveres. Den forsvinner fra kundelisten, kundetavlen og det globale søket. Det finnes ingen knapp for å hente den tilbake.
+
+<Aside type="caution">
+Bare brukere med slettetillatelse ser **Slett**.
+</Aside>

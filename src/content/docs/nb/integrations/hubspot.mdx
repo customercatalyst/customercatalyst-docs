@@ -1,0 +1,98 @@
+---
+title: HubSpot
+description: Koble til HubSpot, velg hvilke firmaer som blir kunder, og hold tillatelsene for tilkoblingen oppdatert.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Koble til HubSpot én gang, så henter CustomerCatalyst inn firmaene, kontaktene og aktiviteten deres hver natt og hver gang du trykker **Synkroniser nå**.
+
+## Koble til
+
+Du må være organisasjonsadministrator i CustomerCatalyst og ha lov til å godkjenne apper i HubSpot-kontoen din.
+
+<Steps>
+
+1. Åpne **Integrasjoner** i sidemenyen og velg **HubSpot**.
+2. Klikk **Koble til HubSpot**.
+3. Logg inn, velg HubSpot-kontoen du vil koble til, og godkjenn tillatelsene.
+4. HubSpot sender deg tilbake til Integrasjoner. Nå står det **Importer kunder og synkroniser** på knappen.
+5. Sjekk [hvilke firmaer som blir kunder](#velg-hvilke-firmaer-som-blir-kunder) og hvilke [datatyper](#hva-som-synkroniseres) som er slått på, og klikk deretter **Importer kunder og synkroniser** for den første fullstendige importen.
+
+</Steps>
+
+Etter den første importen synkroniserer HubSpot av seg selv hver natt. Se [Synkronisering](/nb/integrations/syncing/).
+
+## Velg hvilke firmaer som blir kunder
+
+Under **Kundestatus** bestemmer du hvilke HubSpot-firmaer som blir kunder, og om hvert av dem er aktivt eller frafalt. Dette kjøres ved hver synkronisering.
+
+- **Standard**: firmaer med livssyklusfasen «customer» blir aktive kunder. Firmaer i andre faser importeres ikke.
+- **Egendefinert**: velg et felt på HubSpot-firmaet, og koble verdiene til en CustomerCatalyst-status under **Koblinger for statusverdier**. Legg til minst én verdikobling.
+
+Et firma der verdien ikke har noen kobling, importeres ikke. Et firma som allerede er kunde, blir likevel oppdatert.
+
+## Hva som synkroniseres
+
+Hver datatype har sin egen bryter for **Synkroniser**. Organisasjonsadministratorer slår dem av eller på.
+
+| I CustomerCatalyst | Fra HubSpot |
+|---|---|
+| Kunder | Companies |
+| Kontakter | Contacts |
+| Samtaler | Calls |
+| Møter | Meetings |
+| Oppgaver | Tasks |
+| Saker | Tickets, med meldinger og notater |
+| Notater | Notes |
+| Muligheter | Deals |
+
+Ansvarlige kobles til teamet ditt via e-post: en HubSpot-eier med en e-postadresse som tilhører en CustomerCatalyst-bruker, blir ansvarlig her. Eiere uten en tilsvarende bruker blir stående tomme, og ingen brukere opprettes.
+
+Hvilken HubSpot-egenskap som fyller hvilket felt, settes under [Feltkobling](/nb/integrations/field-mapping/).
+
+## Saker fra HubSpot er skrivebeskyttet
+
+Saker synkroniseres fra HubSpot til CustomerCatalyst. Ingenting sendes tilbake.
+
+- På en sak fra HubSpot kan du legge til interne notater, men du kan ikke sende et svar til kunden. Svar kunden i HubSpot.
+- Når du slår på synkronisering av saker, bytter helsemetrikken **Kundestøttesaker** til Automatisk for alle kundene dine. Du kan endre dette når som helst i innstillingene for helsescore, eller for én enkelt kunde.
+
+<Aside type="caution" title="Doble saker">
+Hvis kundestøtteadressen din sender e-post til både HubSpot og CustomerCatalyst (se [Kundestøtte](/nb/support/)), blir hver e-post til to saker. Bruk bare én av dem for kundestøtteadressen din.
+</Aside>
+
+## Tillatelser
+
+CustomerCatalyst ber HubSpot om disse tillatelsene:
+
+- `oauth`
+- `crm.objects.contacts.read`, `crm.objects.contacts.write`
+- `crm.objects.companies.read`, `crm.objects.companies.write`
+- `crm.objects.deals.read`, `crm.objects.deals.write`
+- `crm.objects.tickets.read`, `crm.objects.tickets.write`
+- `crm.schemas.tickets.read`, `crm.schemas.tickets.write`
+- `crm.objects.owners.read`
+- `crm.objects.feedback_submissions.read`
+- `crm.objects.marketing_events.read`, `crm.objects.marketing_events.write`
+- `sales-email-read`
+
+## Manglende tillatelser og ny tilkobling
+
+Når CustomerCatalyst trenger en tillatelse tilkoblingen ikke har ennå, ser organisasjonsadministratorer:
+
+> Hubspot trenger nye tillatelser. Koble til på nytt for å fortsette synkroniseringen.
+
+Klikk **Koble til på nytt**, logg inn på **samme** HubSpot-konto og godkjenn. Tilkoblingen, innstillingene og koblingene dine blir som de er.
+
+Fram til du kobler til på nytt, viser en datatype som trenger den manglende tillatelsen *Mangler tillatelse* etterfulgt av navnet på tillatelsen, og du kan ikke slå den på. Typer som allerede er på, kan fortsatt slås av.
+
+<Aside type="caution">
+Kobler du til på nytt med en **annen** HubSpot-konto, endres ingenting: den eksisterende tilkoblingen er fortsatt knyttet til den første kontoen, og ingen melding vises. For å bytte til en annen HubSpot-konto kobler du først fra og deretter til på nytt.
+</Aside>
+
+## Koble fra
+
+Organisasjonsadministratorer kan klikke **Koble fra** på HubSpot-siden og bekrefte. Dette fjerner tilkoblingen og stopper synkroniseringen. Poster som allerede er synkronisert, blir værende i CustomerCatalyst.

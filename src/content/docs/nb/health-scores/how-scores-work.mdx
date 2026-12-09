@@ -1,0 +1,74 @@
+---
+title: Slik fungerer scoren
+description: Hva en kundes helsescore består av, hvor hver del kommer fra og når den oppdateres.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Hver kunde har en **helsescore** fra 0 til 10. Den er bygd opp av fem metrikker. Du bestemmer hvor mye hver metrikk teller, og du setter opp tre scorenivåer som gir hver score en etikett og en farge.
+
+## De fem metrikkene
+
+| Metrikk | Hva den måler | Hvor verdien kommer fra |
+| --- | --- | --- |
+| **Produktbruk** | Hvor mye kunden bruker produktet ditt. | Automatisk: produktbruksscoren din, hver natt. Eller lagt inn manuelt. |
+| **Engasjement** | Hvor mye kontakt du har med kunden. | Automatisk: engasjementsscoren din, hver natt. Eller lagt inn manuelt. |
+| **CSM-puls** | Teamets egen magefølelse om kunden. | Legges alltid inn manuelt. |
+| **NPS** | Hvor sannsynlig det er at kunden anbefaler deg. | Automatisk: fra svarene på [undersøkelsene](/nb/surveys/) dine. Eller lagt inn manuelt. |
+| **Kundestøttesaker** | Hvor mange åpne saker kunden har. | Automatisk: telt fra sakene dine. Eller lagt inn manuelt. |
+
+Produktbruk, Engasjement, CSM-puls og NPS er verdier fra 0 til 10. Kundestøttesaker er antall åpne saker.
+
+Om en metrikk er Automatisk eller Manuell, angis per kunde. Se [Kilder for metrikker](/nb/health-scores/metric-sources/).
+
+## Slik beregnes helsescoren
+
+<Steps>
+
+1. Hver av de fem verdiene gjøres om til poeng.
+2. Poengene ganges med metrikkens vekt. De fem vektene blir til sammen 100 %.
+3. Resultatene legges sammen og rundes av til én desimal. Det er helsescoren.
+4. Scoren havner i ett av de tre scorenivåene dine, som gir den etikett og farge.
+
+</Steps>
+
+En metrikk uten verdi teller likevel, med en standardverdi. På kundens **Kundehelse**-fane vises den som **I/T**.
+
+Se [Vekting](/nb/health-scores/weighting/) og [Scorenivåer](/nb/health-scores/score-bands/).
+
+## Score for produktbruk og engasjement
+
+De automatiske verdiene for Produktbruk og Engasjement er egne scorer. Hver av dem bygges av metrikkene du definerer under **Innstillinger › Firmamålinger**:
+
+- Metrikker for **Produktbruk** teller hva kundene gjør i produktet ditt. Verdiene kommer fra [Tracking SDK](/nb/developers/tracking-sdk/), eller du laster dem opp.
+- Metrikker for **Engasjement** teller arbeidet ditt med kunden, for eksempel samtaler, møter og fullførte oppgaver.
+
+Hver natt regner CustomerCatalyst ut hver kundes score for produktbruk og engasjement fra disse metrikkene, fra 0 til 10. Kunder som står på Automatisk, får den nye verdien.
+
+Se [Metrikker for produktbruk og engasjement](/nb/health-scores/metrics/).
+
+## Når scoren oppdateres
+
+En kundes helsescore beregnes på nytt hver gang en av de fem metrikkverdiene endres:
+
+- **Automatisk Produktbruk og Engasjement** oppdateres hver natt.
+- **Automatisk Kundestøttesaker** oppdateres når en sak åpnes, løses eller lukkes, og telles også på nytt hver natt.
+- **Manuelle verdier** teller så snart du lagrer dem.
+- **Nye kunder** får en score når de opprettes.
+
+Alle nyberegninger lagres. Grafen **Helsescore-utvikling** og tallet **mot forrige måned** på kundesiden bygges av dem.
+
+<Aside type="caution">
+Endrer du vektene, beregnes ikke scorene på nytt med en gang. En kundes score bruker de nye vektene neste gang en av metrikkverdiene endres.
+</Aside>
+
+## Varsler om helsescore
+
+Kundens ansvarlige CSM kan få varsel når scoren endres:
+
+- **Helsescoren falt under 5**: scoren gikk fra 5 eller mer til under 5.
+- **Helsescoren endret seg betydelig**: scoren gikk opp eller ned med 3 poeng eller mer.
+
+Hver CSM slår disse av eller på, i appen og på e-post, under **Innstillinger › Varsler**.
