@@ -1,14 +1,16 @@
 ---
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import Icon from './Icon.astro';
+
+const t = Astro.locals.t;
 ---
 
 <cc-topic-filter class="cc-topic-filter">
 	<label class="cc-filter-box">
 		<Icon name="search" class="cc-filter-icon" />
-		<input type="search" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off" spellcheck="false" />
+		<input type="search" placeholder={t('cc.filter.placeholder')} aria-label={t('cc.filter.placeholder')} autocomplete="off" spellcheck="false" />
 	</label>
-	<p class="cc-filter-empty" hidden>No topics match. Try the search above.</p>
+	<p class="cc-filter-empty" hidden>{t('cc.filter.empty')}</p>
 </cc-topic-filter>
 <Default />
 

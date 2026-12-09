@@ -1,9 +1,12 @@
 ---
 import Icon from './Icon.astro';
 
-const { data } = Astro.locals.starlightRoute.entry;
+const { entry, id, locale } = Astro.locals.starlightRoute;
+const { data } = entry;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
-const isHome = Astro.locals.starlightRoute.id === '' || Astro.locals.starlightRoute.id === 'index';
+const t = Astro.locals.t;
+// The home page of each locale: '' (or 'index') for English, 'nb' for Norwegian.
+const isHome = id === (locale ?? '') || id === 'index';
 ---
 
 <div class:list={['cc-hero', { 'cc-hero--home': isHome }]}>
@@ -11,9 +14,9 @@ const isHome = Astro.locals.starlightRoute.id === '' || Astro.locals.starlightRo
 	{tagline && <p class="cc-tagline" set:html={tagline} />}
 	{
 		isHome && (
-			<button type="button" class="cc-hero-search" data-hero-search aria-label="Search the help centre">
+			<button type="button" class="cc-hero-search" data-hero-search aria-label={t('cc.hero.searchLabel')}>
 				<Icon name="search" size={18} />
-				<span>Search for Messenger, health scores, HubSpot…</span>
+				<span>{t('cc.hero.searchPlaceholder')}</span>
 				<kbd data-hero-kbd>Ctrl K</kbd>
 			</button>
 		)

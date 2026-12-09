@@ -2,27 +2,29 @@
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import Icon from './Icon.astro';
 
-const { id, entry } = Astro.locals.starlightRoute;
+const { entry } = Astro.locals.starlightRoute;
+const t = Astro.locals.t;
 // Same rule as src/pages/[...slug].md.ts: every content page except the home and 404 pages.
-const hasMarkdown = id !== '' && id !== 'index' && id !== '404' && entry.data.template !== 'splash';
-const mdHref = `/${id}.md`;
+// entry.id, not the route id: an untranslated /nb/ page shows the English entry, whose Markdown is at /<id>.md.
+const hasMarkdown = entry.id !== '' && entry.id !== 'index' && entry.id !== '404' && entry.data.template !== 'splash';
+const mdHref = `/${entry.id}.md`;
 ---
 
 <div class="cc-title-row">
 	<Default />
 	{
 		hasMarkdown && (
-			<cc-page-actions class="cc-page-actions print:hidden" data-md={mdHref}>
+			<cc-page-actions class="cc-page-actions print:hidden" data-md={mdHref} data-copy={t('cc.page.copy')} data-copied={t('cc.page.copied')} data-failed={t('cc.page.copyFailed')}>
 				<button type="button" class="cc-action" data-copy-page>
 					<span class="cc-action-icon">
 						<Icon name="copy" class="cc-copy-idle" />
 						<Icon name="check" class="cc-copy-done" />
 					</span>
-					<span data-copy-label>Copy page</span>
+					<span data-copy-label>{t('cc.page.copy')}</span>
 				</button>
 				<a class="cc-action" href={mdHref} rel="alternate" type="text/markdown">
 					<Icon name="file-text" />
-					View as Markdown
+					{t('cc.page.viewMarkdown')}
 				</a>
 				<span class="sr-only" role="status" aria-live="polite" data-copy-status />
 			</cc-page-actions>
@@ -36,7 +38,7 @@ const mdHref = `/${id}.md`;
 			const btn = this.querySelector<HTMLButtonElement>('[data-copy-page]')!;
 			const label = this.querySelector('[data-copy-label]')!;
 			const status = this.querySelector('[data-copy-status]')!;
-			const url = this.dataset.md!;
+			const { md: url, copy, copied, failed } = this.dataset as Record<string, string>;
 			let timer: number | undefined;
 
 			const show = (text: string, state: 'done' | 'error') => {
@@ -45,7 +47,7 @@ const mdHref = `/${id}.md`;
 				btn.dataset.state = state;
 				clearTimeout(timer);
 				timer = window.setTimeout(() => {
-					label.textContent = 'Copy page';
+					label.textContent = copy;
 					delete btn.dataset.state;
 				}, 2000);
 			};
@@ -65,9 +67,9 @@ const mdHref = `/${id}.md`;
 					} else {
 						await navigator.clipboard.writeText(await markdown());
 					}
-					show('Copied', 'done');
+					show(copied, 'done');
 				} catch {
-					show("Couldn't copy", 'error');
+					show(failed, 'error');
 				}
 			});
 		}

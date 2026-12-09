@@ -1,22 +1,23 @@
 ---
 import Default from '@astrojs/starlight/components/Search.astro';
 
-const SUGGESTIONS = ['Messenger', 'API key', 'Health score', 'HubSpot', 'Support form'];
+const t = Astro.locals.t;
+const SUGGESTIONS = t('cc.search.suggestions').split('|');
 ---
 
 <Default />
 
 <template id="cc-search-extras">
 	<div class="cc-search-suggest" data-search-suggest>
-		<p>Try searching for</p>
+		<p>{t('cc.search.try')}</p>
 		<div>
 			{SUGGESTIONS.map((s) => <button type="button" data-suggest={s}>{s}</button>)}
 		</div>
 	</div>
 	<div class="cc-search-footer" aria-hidden="true">
-		<span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
-		<span><kbd>↵</kbd> to open</span>
-		<span><kbd>esc</kbd> to close</span>
+		<span><kbd>↑</kbd><kbd>↓</kbd> {t('cc.search.move')}</span>
+		<span><kbd>↵</kbd> {t('cc.search.open')}</span>
+		<span><kbd>esc</kbd> {t('cc.search.close')}</span>
 	</div>
 </template>
 

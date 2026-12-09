@@ -4,7 +4,7 @@ import Default from '@astrojs/starlight/components/SiteTitle.astro';
 
 <div class="cc-site-title">
 	<Default />
-	<span class="cc-help-pill" aria-hidden="true">Help</span>
+	<span class="cc-help-pill" aria-hidden="true">{Astro.locals.t('cc.helpPill')}</span>
 </div>
 
 <style>

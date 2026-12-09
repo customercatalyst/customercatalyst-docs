@@ -2,31 +2,36 @@
 import { getCollection } from 'astro:content';
 import Icon, { type IconName } from './Icon.astro';
 
-const SECTIONS: { dir: string; title: string; text: string; icon: IconName }[] = [
-	{ dir: 'getting-started', title: 'Getting started', text: 'Set up your workspace and learn the basics.', icon: 'rocket' },
-	{ dir: 'customers', title: 'Customers', text: 'Customer records, contacts and activity.', icon: 'users' },
-	{ dir: 'health-scores', title: 'Health scores', text: 'How scores work and how to tune them.', icon: 'activity' },
-	{ dir: 'projects', title: 'Projects', text: 'Plan and track the work for each customer.', icon: 'kanban' },
-	{ dir: 'spaces', title: 'Spaces', text: 'Boards for your team’s cards, tickets, tasks and projects.', icon: 'kanban' },
-	{ dir: 'support', title: 'Support', text: 'Tickets from email, Messenger and the support form.', icon: 'lifebuoy' },
-	{ dir: 'surveys', title: 'Surveys', text: 'NPS surveys to your customers and their answers.', icon: 'message' },
-	{ dir: 'customer-portal', title: 'Customer portal', text: 'What your customers see when you invite them.', icon: 'window' },
-	{ dir: 'integrations', title: 'Integrations', text: 'Connect HubSpot, Pipedrive and your other tools.', icon: 'plug' },
-	{ dir: 'settings', title: 'Settings', text: 'Your team, API keys and allowed sites.', icon: 'sliders' },
-	{ dir: 'developers', title: 'Developers', text: 'Embed options, the JavaScript API and the Metrics API.', icon: 'code' },
-	{ dir: 'troubleshooting', title: 'Troubleshooting', text: 'Fixes for the most common problems.', icon: 'wrench' },
+const t = Astro.locals.t;
+// Section titles and texts come from src/content/i18n/<locale>.json (cc.home.<dir>.title / .text).
+const SECTIONS: { dir: string; icon: IconName }[] = [
+	{ dir: 'getting-started', icon: 'rocket' },
+	{ dir: 'customers', icon: 'users' },
+	{ dir: 'health-scores', icon: 'activity' },
+	{ dir: 'projects', icon: 'kanban' },
+	{ dir: 'spaces', icon: 'kanban' },
+	{ dir: 'support', icon: 'lifebuoy' },
+	{ dir: 'surveys', icon: 'message' },
+	{ dir: 'customer-portal', icon: 'window' },
+	{ dir: 'integrations', icon: 'plug' },
+	{ dir: 'settings', icon: 'sliders' },
+	{ dir: 'developers', icon: 'code' },
+	{ dir: 'troubleshooting', icon: 'wrench' },
 ];
 
+// Links stay inside the visitor's language: /nb/… exists for every page (untranslated ones show English).
+const prefix = Astro.locals.starlightRoute.locale ? `/${Astro.locals.starlightRoute.locale}` : '';
+
 const POPULAR = [
-	{ title: 'Set up Messenger', href: '/support/messenger/set-up/', icon: 'message' },
-	{ title: 'Connect HubSpot', href: '/integrations/hubspot/', icon: 'plug' },
-	{ title: 'Health scores explained', href: '/health-scores/how-scores-work/', icon: 'activity' },
-	{ title: 'API keys and allowed sites', href: '/settings/api-keys/', icon: 'key' },
-	{ title: 'Troubleshooting', href: '/troubleshooting/', icon: 'wrench' },
-] satisfies { title: string; href: string; icon: IconName }[];
+	{ key: 'messenger', href: '/support/messenger/set-up/', icon: 'message' },
+	{ key: 'hubspot', href: '/integrations/hubspot/', icon: 'plug' },
+	{ key: 'scores', href: '/health-scores/how-scores-work/', icon: 'activity' },
+	{ key: 'apiKeys', href: '/settings/api-keys/', icon: 'key' },
+	{ key: 'troubleshooting', href: '/troubleshooting/', icon: 'wrench' },
+] satisfies { key: string; href: string; icon: IconName }[];
 
 // Each card opens the first page of its section (lowest sidebar.order, then alphabetical),
-// so the links follow the content without editing this file.
+// so the links follow the content without editing this file. Ordered by the English pages (nb mirrors them).
 const docs = await getCollection('docs', (d) => !d.data.draft);
 const firstPage = (dir: string) => {
 	const pages = docs
@@ -37,13 +42,13 @@ const firstPage = (dir: string) => {
 			const order = (a.data.sidebar.order ?? Infinity) - (b.data.sidebar.order ?? Infinity);
 			return order || a.id.localeCompare(b.id);
 		});
-	return pages[0] ? `/${pages[0].id}/` : `/${dir}/`;
+	return prefix + (pages[0] ? `/${pages[0].id}/` : `/${dir}/`);
 };
 ---
 
 <div class="cc-home not-content">
 	<section aria-labelledby="cc-browse">
-		<h2 id="cc-browse" class="cc-home-heading">Browse by topic</h2>
+		<h2 id="cc-browse" class="cc-home-heading">{t('cc.home.browse')}</h2>
 		<ul class="cc-topics" role="list">
 			{
 				SECTIONS.map((s) => (
@@ -52,8 +57,8 @@ const firstPage = (dir: string) => {
 							<span class="cc-topic-icon">
 								<Icon name={s.icon} size={20} />
 							</span>
-							<span class="cc-topic-title">{s.title}</span>
-							<span class="cc-topic-text">{s.text}</span>
+							<span class="cc-topic-title">{t(`cc.home.${s.dir}.title`)}</span>
+							<span class="cc-topic-text">{t(`cc.home.${s.dir}.text`)}</span>
 						</a>
 					</li>
 				))
@@ -63,14 +68,14 @@ const firstPage = (dir: string) => {
 
 	<div class="cc-home-lower">
 		<section aria-labelledby="cc-popular" class="cc-popular">
-			<h2 id="cc-popular" class="cc-home-heading">Popular articles</h2>
+			<h2 id="cc-popular" class="cc-home-heading">{t('cc.home.popular')}</h2>
 			<ul role="list">
 				{
 					POPULAR.map((p) => (
 						<li>
-							<a href={p.href}>
+							<a href={prefix + p.href}>
 								<Icon name={p.icon} />
-								<span>{p.title}</span>
+								<span>{t(`cc.home.popular.${p.key}`)}</span>
 								<Icon name="chevron-right" class="cc-chevron" />
 							</a>
 						</li>
@@ -83,10 +88,10 @@ const firstPage = (dir: string) => {
 			<span class="cc-topic-icon">
 				<Icon name="mail" size={20} />
 			</span>
-			<h2 id="cc-help">Still need help?</h2>
-			<p>Can't find what you're looking for? Write to us and someone from our team will get back to you.</p>
+			<h2 id="cc-help">{t('cc.home.helpTitle')}</h2>
+			<p>{t('cc.home.helpText')}</p>
 			<a class="cc-contact-button" href="mailto:support@customercatalyst.io">
-				Email support
+				{t('cc.home.helpButton')}
 				<Icon name="arrow-right" />
 			</a>
 			<p class="cc-contact-address">support@customercatalyst.io</p>

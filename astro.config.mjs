@@ -3,8 +3,9 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 /** One sidebar group per section folder; page order comes from each page's `sidebar.order`. */
-const section = (label, directory, collapsed = false) => ({
+const section = (label, nb, directory, collapsed = false) => ({
 	label,
+	translations: { nb },
 	collapsed,
 	items: [{ autogenerate: { directory } }],
 });
@@ -14,10 +15,18 @@ export default defineConfig({
 	// Customer Journey became the Board view of Customers in the app.
 	redirects: {
 		'/customers/customer-journey/': '/customers/customer-board/',
+		'/nb/customers/customer-journey/': '/nb/customers/customer-board/',
 	},
 	integrations: [
 		starlight({
-			title: 'CustomerCatalyst Help',
+			title: { en: 'CustomerCatalyst Help', nb: 'CustomerCatalyst Hjelp' },
+			// English stays at the root URLs; Norwegian pages live in src/content/docs/nb/ and
+			// untranslated ones fall back to the English page.
+			defaultLocale: 'root',
+			locales: {
+				root: { label: 'English', lang: 'en' },
+				nb: { label: 'Norsk (bokmål)', lang: 'nb' },
+			},
 			logo: {
 				light: './src/assets/brand/logo-on-light.png',
 				dark: './src/assets/brand/logo-on-dark.png',
@@ -62,19 +71,19 @@ export default defineConfig({
 			},
 			routeMiddleware: './src/routeData.ts',
 			sidebar: [
-				section('Getting started', 'getting-started'),
-				section('Customers', 'customers'),
-				section('Health scores', 'health-scores'),
+				section('Getting started', 'Kom i gang', 'getting-started'),
+				section('Customers', 'Kunder', 'customers'),
+				section('Health scores', 'Helsescore', 'health-scores'),
 				// Projects, Spaces, Support, Surveys follow the app's sidebar order.
-				section('Projects', 'projects'),
-				section('Spaces', 'spaces'),
-				section('Support', 'support'),
-				section('Surveys', 'surveys'),
-				section('Customer portal', 'customer-portal'),
-				section('Integrations', 'integrations'),
-				section('Settings', 'settings'),
-				section('Developers', 'developers', true),
-				{ label: 'Troubleshooting', link: '/troubleshooting/' },
+				section('Projects', 'Prosjekter', 'projects'),
+				section('Spaces', 'Spaces', 'spaces'),
+				section('Support', 'Kundestøtte', 'support'),
+				section('Surveys', 'Undersøkelser', 'surveys'),
+				section('Customer portal', 'Kundeportal', 'customer-portal'),
+				section('Integrations', 'Integrasjoner', 'integrations'),
+				section('Settings', 'Innstillinger', 'settings'),
+				section('Developers', 'Utviklere', 'developers', true),
+				{ label: 'Troubleshooting', translations: { nb: 'Feilsøking' }, slug: 'troubleshooting' },
 			],
 		}),
 	],

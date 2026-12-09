@@ -1,9 +1,11 @@
 ---
 import Icon from './Icon.astro';
+
+const t = Astro.locals.t;
 ---
 
-<cc-theme-toggle>
-	<button type="button" class="cc-theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+<cc-theme-toggle data-to-dark={t('cc.theme.toDark')} data-to-light={t('cc.theme.toLight')}>
+	<button type="button" class="cc-theme-toggle" aria-label={t('cc.theme.toDark')} title={t('cc.theme.title')}>
 		<Icon name="moon" class="cc-theme-moon" />
 		<Icon name="sun" class="cc-theme-sun" />
 	</button>
@@ -16,8 +18,11 @@ import Icon from './Icon.astro';
 	const current = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
 	function label() {
-		const next = current() === 'dark' ? 'light' : 'dark';
-		document.querySelectorAll('.cc-theme-toggle').forEach((b) => b.setAttribute('aria-label', `Switch to ${next} theme`));
+		const toLight = current() === 'dark';
+		document.querySelectorAll<HTMLElement>('cc-theme-toggle').forEach((el) => {
+			const text = toLight ? el.dataset.toLight : el.dataset.toDark;
+			if (text) el.querySelector('button')?.setAttribute('aria-label', text);
+		});
 	}
 
 	function apply(theme: 'light' | 'dark', remember: boolean) {

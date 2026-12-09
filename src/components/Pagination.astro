@@ -2,16 +2,17 @@
 import Icon from './Icon.astro';
 
 const { prev, next } = Astro.locals.starlightRoute.pagination;
+const t = Astro.locals.t;
 ---
 
 {
 	(prev || next) && (
-		<nav class="cc-pagination print:hidden" aria-label="More pages">
+		<nav class="cc-pagination print:hidden" aria-label={t('cc.pagination.label')}>
 			{prev ? (
 				<a href={prev.href} rel="prev">
 					<span class="cc-pg-label">
 						<Icon name="arrow-left" size={14} />
-						Previous
+						{t('page.previousLink')}
 					</span>
 					<span class="cc-pg-title">{prev.label}</span>
 				</a>
@@ -21,7 +22,7 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 			{next && (
 				<a href={next.href} rel="next">
 					<span class="cc-pg-label">
-						Next
+						{t('page.nextLink')}
 						<Icon name="arrow-right" size={14} />
 					</span>
 					<span class="cc-pg-title">{next.label}</span>
