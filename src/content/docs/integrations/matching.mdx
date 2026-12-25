@@ -1,0 +1,85 @@
+---
+title: Matching and first import
+description: How CustomerCatalyst decides whether a CRM company is a customer you already have, and how to answer when it can't tell.
+sidebar:
+  order: 4.1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<Aside title="Coming soon">
+Matching, the first import preview and **Needs review** are coming soon. They may not be in your account yet, and details can still change.
+</Aside>
+
+When your CRM syncs, CustomerCatalyst checks each new company and contact against what you already have, so you don't end up with two of the same customer. Clear cases are handled for you. Unclear ones wait for a person.
+
+## The first import
+
+If you already have customers when you connect a CRM, you see a preview first. Nothing is imported until someone starts the import.
+
+<Steps>
+
+1. Click **Review and import** on the CRM's page under **Integrations**, or **First import** on **Customers**.
+2. Go through the customers that are **New**, **Needs a decision** or **Without a domain**, and those that will be linked.
+3. Decide the unclear ones now, or leave them for later.
+4. Click **Start import**.
+
+</Steps>
+
+Starting the import takes an organization admin with permission to edit integrations. Customers you haven't decided on stay in **Needs review**.
+
+If you have no customers yet, the first import runs without a preview.
+
+## How customers are matched
+
+A record that is already linked to a customer updates that customer, even if its name or domain has changed since. For a new record:
+
+| What matches | What happens |
+|---|---|
+| The same organization number on both sides | Linked |
+| The same domain and the same name | Linked |
+| Only the domain or only the name, or more than one customer fits | Waits in **Needs review** |
+| The customer it matches is archived, or already linked to another record in the same CRM | Waits in **Needs review** |
+| Nothing | A new customer is created |
+
+- Two different organization numbers mean two different companies.
+- Names are compared without capital letters, punctuation and company forms such as AS or Ltd. A similar name is never enough on its own.
+- If a customer has no domain, the domain most of its contacts' email addresses share is used. Free email domains don't count.
+- To use the organization number, pick the CRM field that holds it on the CRM's page under **Integrations**.
+
+A domain makes matching much more reliable. Customers without one are tagged **Domain missing**.
+
+CSV imports use the same matching.
+
+## How contacts are matched
+
+- The same email address on a contact of the same customer links the two.
+- An email address that belongs to a contact of another customer, or to several contacts, waits in **Needs review**.
+- Shared addresses such as info@ or support@ are never matched.
+- Name and phone number never link contacts.
+
+## Needs review
+
+When something is waiting, the **Customers** page shows a **Needs review** button with the number. A record that waits isn't created, and its contacts and activities wait with it.
+
+You need permission to edit customers to decide.
+
+| Your answer | Result |
+|---|---|
+| **Yes, same customer** | The record is linked to that customer. What waited with it comes in at the next sync. |
+| **No, a different customer** | A new customer is created. |
+| **Another customer** | You search and pick the right one. |
+| **Don't import** | It stays in the CRM only. |
+| **Yes, restore and link it** | Shown when the match is archived. The customer comes back with its history. |
+
+For contacts the answers are about the person, for example **Yes, same person**.
+
+You can change an earlier answer with **Change answer**. A record that has already been imported has to be unlinked from the customer instead.
+
+## Sources on a customer
+
+**Sources** on the customer page lists the CRM records linked to that customer. An organization admin can **Unlink** one. It then goes to **Needs review** and is never linked to that customer again by itself. Contacts that are already there stay.
+
+## When you use two CRMs
+
+Organization admins choose the **Main CRM** under **Settings → Company settings**. When both CRMs have a value, the main one wins, and the other only fills empty fields. On a single customer, an admin can pick a different one with **Make main source**.

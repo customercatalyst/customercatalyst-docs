@@ -1,0 +1,102 @@
+---
+title: Jira
+description: Koble Jira-saker til kundestøttesaker, og få forespørsler fra Jira Service Management inn som saker.
+sidebar:
+  order: 2.5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<Aside title="Kommer snart">
+Integrasjonen med Jira kommer snart. Det er ikke sikkert du har den ennå, og detaljer kan bli endret.
+</Aside>
+
+Med Jira tilkoblet kan kundestøtten opprette eller koble en Jira-sak fra en sak og følge utviklernes arbeid der. Bruker du Jira Service Management, kan forespørsler også komme inn som kundestøttesaker.
+
+## Koble til
+
+Du trenger tillatelse til å redigere integrasjoner i CustomerCatalyst, og en Atlassian-konto som ser prosjektene du vil bruke.
+
+<Steps>
+
+1. Åpne **Integrasjoner** i sidemenyen og velg **Jira**.
+2. Klikk **Koble til Jira**.
+3. Logg inn hos Atlassian og godkjenn tillatelsene.
+4. Har kontoen din tilgang til flere nettsteder, velger du ett under **Velg et nettsted**. Valget går ut på tid etter 15 minutter.
+
+</Steps>
+
+<Aside type="caution">
+Alt CustomerCatalyst gjør i Jira, skjer som personen som koblet til. Jira-saker opprettes i deres navn, og integrasjonen når bare det de selv har tilgang til. Velg en konto som blir værende i teamet.
+</Aside>
+
+## Sett opp koblede Jira-saker
+
+Slå på **Koblede Jira-saker** og velg:
+
+- **Tillatte prosjekter**: man kan bare opprette og koble Jira-saker i disse prosjektene. Du kan velge opptil 20.
+- **Standardprosjekt** og **Standard sakstype i Jira**: brukes for nye Jira-saker med mindre noe annet velges.
+- **Kundefelt**: valgfritt. Du kan velge det nå, men CustomerCatalyst fyller det ikke ut ennå (kommer snart).
+- **Vis kundenavnet i Jira**: legger kundenavnet til i lenken til saken på Jira-saken.
+
+## Opprett eller koble en Jira-sak fra en sak
+
+Åpne en sak og finn **Jira-saker** i panelet til høyre. Du trenger tillatelse til å redigere kundestøttesaker.
+
+- **Opprett Jira-sak**: velg prosjekt og sakstype, sjekk sammendraget og skriv en beskrivelse.
+- **Koble Jira-sak**: skriv en saksnøkkel, for eksempel PROJ-12, eller ord fra Jira-saken, og velg fra listen.
+
+Saken viser Jira-sakens nøkkel (en lenke til Jira), sammendrag, status, ansvarlig og prioritet. I Jira får Jira-saken en nettlenke tilbake til saken.
+
+**Koble fra** fjerner koblingen. Jira-saken blir liggende i Jira. En lukket sak kan ikke få nye Jira-saker.
+
+### Grenser
+
+- En sak kan ha høyst 5 koblede Jira-saker. Koble fra en for å legge til en ny.
+- Én Jira-sak kan kobles til høyst 200 saker.
+
+### Hva som kommer tilbake fra Jira
+
+- Statusendringer blir interne notater på saken.
+- Kommentarer skrevet etter at du koblet Jira-saken, blir interne notater. Kommentarer med begrenset synlighet utelates.
+- Slettes Jira-saken i Jira, fjernes koblingen, og saken får et notat.
+- Slår du sammen to saker, flyttes koblingene til saken som blir igjen.
+
+### Begrensede Jira-saker
+
+Jira-saker med sikkerhetsnivå, og Jira-saker i et prosjekt som ikke er tillatt, kan ikke kobles. Blir en koblet Jira-sak begrenset, viser saken bare nøkkelen og **Begrenset i Jira**, og det kommer ingen flere oppdateringer. **Ikke tilgjengelig i Jira** betyr at den som koblet til, ikke lenger kan åpne Jira-saken.
+
+## Statusregel
+
+Kommer snart. Når alle Jira-saker som er koblet til en sak, er ferdige, kan saken settes til **Løst** automatisk.
+
+## Forespørsler fra Jira Service Management som saker
+
+Slå på **Saker** og velg **Tjenesteprosjekter**. Et prosjekt kan ikke være både et tillatt prosjekt og et tjenesteprosjekt.
+
+Forespørsler fra disse prosjektene blir kundestøttesaker. Den første importen går 12 måneder tilbake, og et stort etterslep kan ta flere dager.
+
+- Offentlige kommentarer fra innsenderen og teamet ditt, og interne kommentarer, vises på saken. Senere redigeringer av en kommentar kommer ikke med.
+- Synkroniseringen går én vei. Du kan legge til interne notater, men svar innsenderen i Jira. CustomerCatalyst sender aldri e-post til en innsender fra Jira.
+- Forespørsler med sikkerhetsnivå hoppes over.
+
+### Slik finner en forespørsel kunden sin
+
+1. En kontakt med innsenderens e-postadresse. Det må være nøyaktig én.
+2. Ellers organisasjonen på forespørselen i Jira Service Management, hvis den har samme navn som nøyaktig én kunde.
+3. Ellers e-postdomenet, hvis nøyaktig én kunde har det. Saken noterer at kunden er foreslått ut fra domenet.
+4. Ellers får saken ingen kunde.
+
+Det opprettes aldri kunder eller kontakter fra Jira.
+
+## Hva som ikke synkroniseres
+
+Tavler, sprinter, andre Jira-saker, vedlegg og Jira-brukere. Notater og filer på en sak sendes ikke til Jira. Bortsett fra Jira-sakene du oppretter og lenkene tilbake til sakene, skriver CustomerCatalyst ingenting i Jira.
+
+## Koble til på nytt, koble fra og trekk tilbake tilgangen
+
+Endres Atlassian-passordet, eller trekkes tilgangen tilbake, vises **Koble til på nytt**. Logg inn med tilgang til samme nettsted. Innstillingene og koblingene blir værende.
+
+**Koble fra** på Jira-siden stopper integrasjonen. Koblinger og innstillinger beholdes.
+
+Du kan også trekke tilbake tilgangen hos Atlassian: åpne kontoinnstillingene for Atlassian-kontoen, gå til **Connected apps** og fjern CustomerCatalyst.

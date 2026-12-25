@@ -11,7 +11,7 @@ CustomerCatalyst runs a remote MCP server for AI clients. To connect a client st
 |---|---|
 | URL | `https://mcp.customercatalyst.io` |
 | Transport | Streamable HTTP |
-| Auth | OAuth 2.1 (browser sign-in) or an API key, both as `Authorization: Bearer` |
+| Auth | OAuth 2.1 (browser sign-in) or a server token |
 | Tenancy | Every tool works only on the organization of the connection. No tool takes an organization ID. |
 
 ## Authentication
@@ -26,15 +26,15 @@ For clients that can open a browser. The server publishes its metadata at `https
 - Access tokens last one hour. The client refreshes them by itself; refresh tokens rotate on every use and stay valid for 60 days after their last use.
 - If an old refresh token is used again after it was rotated, the connection is revoked.
 
-### API key
+### Server token
 
-For clients that can't sign in through a browser. Create the key under **Integrations › MCP servers › Connect with an API key**, choosing Read and Write per data type. Send it as a header:
+For clients that can't sign in through a browser. Create the token under **Settings → MCP server → Connect with a server token**, choosing Read and Write per data type. The app gives you an endpoint URL that contains the token; use it as the server URL. Clients that support headers can send the token like this instead:
 
 ```
 Authorization: Bearer cc_…
 ```
 
-The key is shown once and doesn't expire until it is revoked.
+The endpoint is shown once and the token doesn't expire until it is revoked.
 
 ## Scopes
 
@@ -71,7 +71,7 @@ All `get_*` tools are read-only. Lists are paginated (default 25, at most 100 pe
 
 | Tool | Scope | Returns |
 |---|---|---|
-| `get_connection_info` | none | Organization name, the connected user, granted read and write scopes, and whether the connection is OAuth or an API key. |
+| `get_connection_info` | none | Organization name, the connected user, granted read and write scopes, and whether the connection is OAuth or a server token. |
 | `get_customer_data` | `customer` | Customers. |
 | `get_customer_scores` | `customer` | Usage and engagement scores. |
 | `get_products` | `customer` | Your product catalogue (subscriptions and add-ons). |

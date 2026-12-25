@@ -1,0 +1,63 @@
+---
+title: Liveoppdateringer og toveissynkronisering
+description: Slik kommer endringer i CRM-et til CustomerCatalyst i løpet av noen minutter, og hvilke endringer som sendes tilbake til CRM-et.
+sidebar:
+  order: 4.2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside title="Kommer snart">
+Liveoppdateringer og toveissynkronisering kommer snart for HubSpot og Pipedrive. Fram til da hentes data bare inn fra CRM-et, ved den [vanlige synkroniseringen](/nb/integrations/syncing/).
+</Aside>
+
+## Liveoppdateringer
+
+CRM-et sier fra til CustomerCatalyst når en oppføring endres, og den synkroniseres noen minutter senere. Du trenger ikke å sette opp noe.
+
+- Det gjelder alt som synkroniseres, unntatt brukere. Brukere oppdateres én gang i natten.
+- Den nattlige synkroniseringen går fortsatt og fanger opp det som eventuelt ble borte.
+- En Pipedrive-tilkobling fra før liveoppdateringene kan be deg om å [koble til på nytt](/nb/integrations/pipedrive/#manglende-tillatelser-og-ny-tilkobling) én gang.
+
+## Toveissynkronisering
+
+Med toveissynkronisering sendes en endring teamet ditt gjør i CustomerCatalyst, også til CRM-et.
+
+| Data | Retning |
+|---|---|
+| Kunder, kontakter, muligheter, oppgaver, møter, samtaler, notater | Begge veier |
+| E-poster, saker | Én vei, fra CRM-et til CustomerCatalyst |
+
+Ingenting sendes før en organisasjonsadministrator slår på sending for datatypen. Når den slås på, sendes ikke de gamle oppføringene dine til CRM-et.
+
+### Retning per felt
+
+Hvert felt har sin egen retning:
+
+- fra CRM-et
+- fra CRM-et, bare mens feltet er tomt her
+- til CRM-et
+- begge veier
+
+Noen felt kan bare hentes inn, for eksempel felt CRM-et selv har låst for endring.
+
+### Nye oppføringer
+
+En kunde, kontakt eller aktivitet du oppretter i CustomerCatalyst, kan opprettes i CRM-et også. Den opprettes bare i ett CRM, og finnes det allerede en oppføring med samme domene eller e-postadresse, kobles den i stedet for å lage en kopi. Det opprettes ingenting for en kunde som ikke er koblet til et CRM.
+
+### Endringer går til alle koblede CRM-er
+
+Er en oppføring koblet til både HubSpot og Pipedrive, sendes endringen din til begge der sending er slått på.
+
+### Når begge sider endres
+
+Den nyeste endringen vinner. Blir din erstattet av endringen i CRM-et, får du beskjed.
+
+## Hva som aldri sendes
+
+- E-poster og saker
+- Sletting eller arkivering av en oppføring
+- Tømming av et felt. En tom verdi overskriver aldri noe, uansett retning.
+- Playbook-oppgaver
+- Helsescorer
+- Endringer gjort av en synkronisering, en CSV-import eller når du tar i bruk en playbook

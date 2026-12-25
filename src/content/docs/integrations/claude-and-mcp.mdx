@@ -19,7 +19,7 @@ The server URL is:
 https://mcp.customercatalyst.io
 ```
 
-You find it, and the steps for each client, under **Integrations › MCP servers**.
+You find it, and the steps for each client, under **Settings → MCP server**.
 
 ## Connect with your browser
 
@@ -103,24 +103,23 @@ The browser opens a CustomerCatalyst page. Sign in if asked. The page names the 
 
 Once connected, the client stays signed in by itself. If you connect the same client again, the button reads **Reconnect** and the data types you granted before are already ticked.
 
-## Connect with an API key
+## Connect with a server token
 
-For clients that can't open a browser to sign in, use an API key.
+For clients that can't open a browser to sign in, use a server token.
 
 <Steps>
 
-1. Under **Integrations › MCP servers**, go to **Connect with an API key** and click **Create API key**.
+1. Under **Settings → MCP server**, go to **Connect with a server token** and click **Generate server token**.
 2. Give it a label (up to 30 characters), for example the client's name.
 3. Tick **Read** and, where offered, **Write** for each data type the client needs. Grant the least it needs.
-4. Copy the key. **It is shown only once** and can't be retrieved later. Don't share it or commit it to a repository.
-5. Add the server to your client with the key as an `Authorization` header. Most clients take this JSON:
+4. Copy the endpoint. It contains your secret token and **is shown only once**. Don't share it or commit it to a repository.
+5. Add it to your client as the server URL. Most clients take this JSON:
 
    ```json
    {
      "mcpServers": {
        "customercatalyst": {
-         "url": "https://mcp.customercatalyst.io",
-         "headers": { "Authorization": "Bearer <YOUR_KEY>" }
+         "url": "<YOUR_ENDPOINT>"
        }
      }
    }
@@ -128,7 +127,7 @@ For clients that can't open a browser to sign in, use an API key.
 
 </Steps>
 
-An API key doesn't expire. It works until you revoke it. If you lose it, revoke it and create a new one.
+A server token doesn't expire. It works until you revoke it. If you lose it, revoke it and create a new one.
 
 ## Data types
 
@@ -196,12 +195,12 @@ Some changes are held back until you agree. The client tells you what would happ
 
 ## Manage and revoke connections
 
-Under **Integrations › MCP servers**, the list shows every connection: browser sign-ins (**OAuth**) and API keys (**API key**), with the data types each one can read and how often it has been used.
+Under **Settings → MCP server**, **Connections** shows every connection: browser sign-ins (**OAuth**) and server tokens (**Server token**), with the data types each one can read and how often it has been used.
 
 - **Edit access** changes a connection's **Read** and **Write** ticks. The change applies immediately; see [After changing permissions](#after-changing-permissions).
 - **Revoke server** ends the connection at once. The client can no longer reach your data.
 
-Revoke a connection when you stop using a client, or if a key may have leaked.
+Revoke a connection when you stop using a client, or if a token may have leaked.
 
 ## After changing permissions
 

@@ -19,11 +19,11 @@ Serveradressen er:
 https://mcp.customercatalyst.io
 ```
 
-Du finner den, og stegene for hver klient, under **Integrasjoner › MCP-servere**.
+Du finner den, og stegene for hver klient, under **Innstillinger → MCP-server**.
 
 ## Koble til med nettleseren
 
-Claude, Claude Code, ChatGPT, Codex CLI og Zed logger deg inn via nettleseren. Du trenger ikke å kopiere noen nøkkel.
+Claude, Claude Code, ChatGPT, Codex CLI og Zed logger deg inn via nettleseren. Du trenger ikke å kopiere noe token.
 
 <Tabs>
 <TabItem label="Claude">
@@ -103,24 +103,23 @@ Nettleseren åpner en side fra CustomerCatalyst. Logg inn hvis du blir bedt om d
 
 Når klienten er tilkoblet, holder den seg innlogget av seg selv. Kobler du til samme klient igjen, står det **Koble til på nytt** på knappen, og datatypene du ga tilgang til sist, er allerede huket av.
 
-## Koble til med en API-nøkkel
+## Koble til med et servertoken
 
-For klienter som ikke kan åpne en nettleser for å logge inn, bruker du en API-nøkkel.
+For klienter som ikke kan åpne en nettleser for å logge inn, bruker du et servertoken.
 
 <Steps>
 
-1. Under **Integrasjoner › MCP-servere** går du til **Koble til med API-nøkkel** og klikker **Opprett API-nøkkel**.
-2. Gi den en etikett (opptil 30 tegn), for eksempel navnet på klienten.
+1. Under **Innstillinger → MCP-server** går du til **Koble til med servertoken** og klikker **Generer servertoken**.
+2. Gi det en etikett (opptil 30 tegn), for eksempel navnet på klienten.
 3. Huk av for **Lese** og, der det er mulig, **Skrive** for hver datatype klienten trenger. Gi så lite tilgang som mulig.
-4. Kopier nøkkelen. **Den vises bare én gang** og kan ikke hentes fram senere. Ikke del den, og ikke legg den inn i et kodelager.
-5. Legg til serveren i klienten din med nøkkelen som en `Authorization`-header. De fleste klienter tar imot denne JSON-en:
+4. Kopier endepunktet. Det inneholder det hemmelige tokenet og **vises bare én gang**. Ikke del det, og ikke legg det inn i et kodelager.
+5. Legg det inn i klienten som serveradresse. De fleste klienter tar imot denne JSON-en:
 
    ```json
    {
      "mcpServers": {
        "customercatalyst": {
-         "url": "https://mcp.customercatalyst.io",
-         "headers": { "Authorization": "Bearer <YOUR_KEY>" }
+         "url": "<YOUR_ENDPOINT>"
        }
      }
    }
@@ -128,7 +127,7 @@ For klienter som ikke kan åpne en nettleser for å logge inn, bruker du en API-
 
 </Steps>
 
-En API-nøkkel utløper ikke. Den virker til du trekker den tilbake. Mister du den, trekker du den tilbake og oppretter en ny.
+Et servertoken utløper ikke. Det virker til du trekker det tilbake. Mister du det, trekker du det tilbake og oppretter et nytt.
 
 ## Datatyper
 
@@ -196,12 +195,12 @@ Noen endringer holdes tilbake til du sier ja. Klienten forteller deg hva som vil
 
 ## Administrer og trekk tilbake tilkoblinger
 
-Under **Integrasjoner › MCP-servere** viser listen alle tilkoblinger: innlogging via nettleser (**OAuth**) og API-nøkler (**API-nøkkel**), med datatypene hver av dem kan lese og hvor ofte den er brukt.
+Under **Innstillinger → MCP-server** viser **Tilkoblinger** alle tilkoblinger: innlogging via nettleser (**OAuth**) og servertokener (**Servertoken**), med datatypene hver av dem kan lese og hvor ofte den er brukt.
 
 - **Rediger tilgang** endrer avhukingene for **Lese** og **Skrive** på en tilkobling. Endringen gjelder med en gang. Se [Etter at du har endret tillatelser](#etter-at-du-har-endret-tillatelser).
 - **Trekk tilbake server** avslutter tilkoblingen med en gang. Klienten kommer ikke lenger til dataene dine.
 
-Trekk tilbake en tilkobling når du slutter å bruke en klient, eller hvis en nøkkel kan ha kommet på avveie.
+Trekk tilbake en tilkobling når du slutter å bruke en klient, eller hvis et token kan ha kommet på avveie.
 
 ## Etter at du har endret tillatelser
 

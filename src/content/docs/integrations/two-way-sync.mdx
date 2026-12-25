@@ -1,0 +1,63 @@
+---
+title: Live updates and two-way sync
+description: How changes in your CRM reach CustomerCatalyst within minutes, and which changes are sent back to the CRM.
+sidebar:
+  order: 4.2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside title="Coming soon">
+Live updates and two-way sync are coming soon for HubSpot and Pipedrive. Until then, data only comes in from your CRM, on the [normal sync](/integrations/syncing/).
+</Aside>
+
+## Live updates
+
+Your CRM tells CustomerCatalyst when a record changes, and that record is synced a few minutes later. You don't have to set anything up.
+
+- It covers everything that syncs, except users. Users update once a night.
+- The nightly sync still runs and catches anything that was missed.
+- A Pipedrive connection made before live updates may ask you to [reconnect](/integrations/pipedrive/#missing-permissions-and-reconnecting) once.
+
+## Two-way sync
+
+With two-way sync, a change your team makes in CustomerCatalyst is also sent to the CRM.
+
+| Data | Direction |
+|---|---|
+| Customers, contacts, opportunities, tasks, meetings, calls, notes | Two-way |
+| Emails, tickets | One-way, from the CRM to CustomerCatalyst |
+
+Nothing is sent until an organization admin turns sending on for that data type. Turning it on doesn't push your old records to the CRM.
+
+### Direction per field
+
+Each field has its own direction:
+
+- from the CRM
+- from the CRM, only while the field is empty here
+- to the CRM
+- both ways
+
+Some fields can only come in, for example fields the CRM itself keeps read-only.
+
+### New records
+
+A customer, contact or activity you create in CustomerCatalyst can be created in the CRM too. It is created in one CRM only, and an existing record with the same domain or email address is linked instead of duplicated. Nothing is created for a customer that isn't linked to a CRM.
+
+### Changes go to every linked CRM
+
+If a record is linked to both HubSpot and Pipedrive, a change you make is sent to both where sending is on.
+
+### When both sides change
+
+The newer change wins. If yours was replaced by the CRM's, you get a notice.
+
+## What is never sent
+
+- Emails and tickets
+- Deleting or archiving a record
+- Clearing a field. An empty value never overwrites anything, in either direction.
+- Playbook tasks
+- Health scores
+- Changes made by a sync, a CSV import or applying a playbook

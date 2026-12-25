@@ -7,6 +7,10 @@ sidebar:
 
 Send customer metrics to CustomerCatalyst for product usage scoring from your server. Version 2.0.0. To send events from your product's pages instead, use the [tracking SDK](/developers/tracking-sdk/).
 
+:::caution[Not available right now]
+Password sign-in for this API is closed, so you can't get the token the calls need. To send product usage, use the [tracking SDK](/developers/tracking-sdk/). Questions: [support@customercatalyst.io](mailto:support@customercatalyst.io).
+:::
+
 **Base URL:** `https://app.customercatalyst.io/api/1.1/wf`
 
 Every call except `/auth` needs a bearer token in the `Authorization` header.

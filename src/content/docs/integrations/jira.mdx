@@ -1,0 +1,102 @@
+---
+title: Jira
+description: Link Jira issues to support tickets, and bring Jira Service Management requests in as tickets.
+sidebar:
+  order: 2.5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<Aside title="Coming soon">
+The Jira integration is coming soon. It may not be in your account yet, and details can still change.
+</Aside>
+
+With Jira connected, support can create or link a Jira issue from a ticket and follow the developers' work there. If you use Jira Service Management, requests can also come in as support tickets.
+
+## Connect
+
+You need permission to edit integrations in CustomerCatalyst, and an Atlassian account that can see the projects you want to use.
+
+<Steps>
+
+1. Open **Integrations** in the sidebar and choose **Jira**.
+2. Click **Connect to Jira**.
+3. Sign in to Atlassian and approve the permissions.
+4. If your account can reach several sites, pick one under **Select a site**. The choice times out after 15 minutes.
+
+</Steps>
+
+<Aside type="caution">
+Everything CustomerCatalyst does in Jira runs as the person who connected. Issues are created in their name, and it can only reach what they can. Pick an account that will stay in your team.
+</Aside>
+
+## Set up linked issues
+
+Turn on **Linked issues**, then choose:
+
+- **Allowed projects**: people can create and link issues only in these projects. You can pick up to 20.
+- **Default project** and **Default issue type**: used for new issues unless the person picks another.
+- **Customer field**: optional. You can choose it now, but CustomerCatalyst doesn't fill it in yet (coming soon).
+- **Show the customer name in Jira**: adds the customer's name to the ticket link in the Jira issue.
+
+## Create or link an issue from a ticket
+
+Open a ticket and find **Jira issues** in the panel on the right. You need permission to edit support tickets.
+
+- **Create issue**: pick the project and issue type, check the summary and write a description.
+- **Link issue**: type an issue key such as PROJ-12, or words from the issue, and pick from the list.
+
+The ticket shows the issue's key (a link to Jira), summary, status, assignee and priority. In Jira, the issue gets a web link back to the ticket.
+
+**Unlink** removes the connection. The issue stays in Jira. A closed ticket can't get new issues.
+
+### Limits
+
+- A ticket can have at most 5 linked issues. Unlink one to add another.
+- One issue can be linked to at most 200 tickets.
+
+### What comes back from Jira
+
+- Status changes become internal notes on the ticket.
+- Comments written after you linked the issue become internal notes. Comments with restricted visibility are left out.
+- If the issue is deleted in Jira, the link is removed and the ticket gets a note.
+- If you merge two tickets, the links move to the ticket that remains.
+
+### Restricted issues
+
+Issues with a security level, and issues in a project that isn't allowed, can't be linked. If a linked issue becomes restricted, the ticket shows only its key and **Restricted in Jira**, and no more updates come in. **Not accessible in Jira** means the connected person can no longer open the issue.
+
+## Status rule
+
+Coming soon. When every Jira issue linked to a ticket is done, the ticket can be set to **Solved** automatically.
+
+## Jira Service Management requests as tickets
+
+Turn on **Tickets** and pick your **Service projects**. A project can't be both an allowed project and a service project.
+
+Requests from those projects become support tickets. The first import goes back 12 months, and a large backlog can take several days.
+
+- Public comments from the requester and your team, and internal comments, appear on the ticket. Later edits to a comment are not picked up.
+- The sync is one-way. You can add internal notes, but answer the requester in Jira. CustomerCatalyst never emails a Jira requester.
+- Requests with a security level are skipped.
+
+### How a request finds its customer
+
+1. A contact with the requester's email address. It has to be exactly one.
+2. Otherwise, the request's organization in Jira Service Management, if it has the same name as exactly one customer.
+3. Otherwise, the email domain, if exactly one customer has it. The ticket notes that the customer is suggested from the domain.
+4. Otherwise the ticket has no customer.
+
+No customers or contacts are created from Jira.
+
+## What is not synced
+
+Boards, sprints, other issues, attachments and Jira users. Notes and files on a ticket are not sent to Jira. Apart from the issues you create and the links back to tickets, CustomerCatalyst doesn't write anything in Jira.
+
+## Reconnect, disconnect and revoke
+
+If the Atlassian password changes or access is revoked, you see **Reconnect**. Sign in with access to the same site. Your settings and links stay.
+
+**Disconnect** on the Jira page stops the integration. Links and settings are kept.
+
+You can also revoke access from Atlassian: open your Atlassian account settings, go to **Connected apps** and remove CustomerCatalyst.

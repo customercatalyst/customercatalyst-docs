@@ -1,0 +1,85 @@
+---
+title: Matching og første import
+description: Slik avgjør CustomerCatalyst om et firma i CRM-et er en kunde du allerede har, og hva du gjør når det ikke kan avgjøres automatisk.
+sidebar:
+  order: 4.1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<Aside title="Kommer snart">
+Matching, forhåndsvisningen av første import og **Trenger gjennomgang** kommer snart. Det er ikke sikkert du har dem ennå, og detaljer kan bli endret.
+</Aside>
+
+Når CRM-et synkroniseres, sammenligner CustomerCatalyst hvert nytt firma og hver nye kontakt med det du allerede har, så du ikke får samme kunde to ganger. De klare tilfellene ordnes for deg. De uklare venter på at noen avgjør dem.
+
+## Første import
+
+Har du allerede kunder når du kobler til et CRM, får du en forhåndsvisning først. Ingenting importeres før noen starter importen.
+
+<Steps>
+
+1. Klikk **Se gjennom og importer** på siden for CRM-et under **Integrasjoner**, eller **Første import** på **Kunder**.
+2. Se gjennom kundene som er **Nye**, **Må avgjøres** eller **Uten domene**, og de som blir koblet.
+3. Avgjør de uklare nå, eller la dem vente.
+4. Klikk **Start import**.
+
+</Steps>
+
+Bare en organisasjonsadministrator med tillatelse til å redigere integrasjoner kan starte importen. Kunder du ikke har avgjort, blir liggende i **Trenger gjennomgang**.
+
+Har du ingen kunder ennå, går den første importen uten forhåndsvisning.
+
+## Slik matches kunder
+
+En oppføring som allerede er koblet til en kunde, oppdaterer den kunden, også om navnet eller domenet er endret siden. For en ny oppføring gjelder dette:
+
+| Hva som stemmer | Hva som skjer |
+|---|---|
+| Samme organisasjonsnummer på begge sider | Kobles |
+| Samme domene og samme navn | Kobles |
+| Bare domenet eller bare navnet, eller flere kunder passer | Venter i **Trenger gjennomgang** |
+| Kunden som passer, er arkivert eller allerede koblet til en annen oppføring i samme CRM | Venter i **Trenger gjennomgang** |
+| Ingenting | Det opprettes en ny kunde |
+
+- To ulike organisasjonsnumre betyr to ulike firmaer.
+- Navn sammenlignes uten hensyn til store bokstaver, tegnsetting og selskapsform som AS eller Ltd. Et navn som ligner, er aldri nok alene.
+- Har en kunde ikke noe domene, brukes domenet de fleste av kontaktenes e-postadresser har. Gratis e-postdomener teller ikke.
+- Vil du bruke organisasjonsnummeret, velger du CRM-feltet som inneholder det, på siden for CRM-et under **Integrasjoner**.
+
+Matchingen blir mye sikrere med et domene. Kunder uten domene merkes med **Mangler domene**.
+
+CSV-import bruker samme matching.
+
+## Slik matches kontakter
+
+- Samme e-postadresse på en kontakt hos samme kunde kobler de to.
+- En e-postadresse som tilhører en kontakt hos en annen kunde, eller flere kontakter, venter i **Trenger gjennomgang**.
+- Fellesadresser som info@ eller support@ matches aldri.
+- Navn og telefonnummer kobler aldri kontakter.
+
+## Trenger gjennomgang
+
+Når noe venter, viser siden **Kunder** knappen **Trenger gjennomgang** med antallet. En oppføring som venter, opprettes ikke, og kontaktene og aktivitetene venter sammen med den.
+
+Du trenger tillatelse til å redigere kunder for å avgjøre.
+
+| Svaret ditt | Resultat |
+|---|---|
+| **Ja, samme kunde** | Oppføringen kobles til kunden. Det som ventet sammen med den, kommer inn ved neste synkronisering. |
+| **Nei, en annen kunde** | Det opprettes en ny kunde. |
+| **En annen kunde** | Du søker og velger riktig kunde. |
+| **Ikke importer** | Den blir bare i CRM-et. |
+| **Ja, gjenopprett og koble den** | Vises når treffet er arkivert. Kunden kommer tilbake med historikken. |
+
+For kontakter gjelder svarene personen, for eksempel **Ja, samme person**.
+
+Du kan endre et tidligere svar med **Endre svar**. Er oppføringen allerede importert, må du heller fjerne koblingen på kunden.
+
+## Kilder på en kunde
+
+**Kilder** på kundesiden viser CRM-oppføringene som er koblet til kunden. En organisasjonsadministrator kan velge **Fjern kobling** på en av dem. Den går da til **Trenger gjennomgang** og kobles aldri til den kunden igjen av seg selv. Kontakter som allerede er der, blir værende.
+
+## Når du bruker to CRM-er
+
+Organisasjonsadministratorer velger **Hoved-CRM** under **Innstillinger → Firmainnstillinger**. Når begge CRM-ene har en verdi, vinner hoved-CRM-et, og det andre fyller bare ut tomme felt. På en enkelt kunde kan en administrator velge et annet med **Gjør til hovedkilde**.
